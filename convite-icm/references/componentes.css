@@ -1,0 +1,84 @@
+/* Fontes e valores da marca. Carregue antes dos componentes. */
+@font-face{font-family:"Montserrat";src:url("../assets/fontes/Montserrat-VF.woff2") format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Montserrat";src:url("../assets/fontes/Montserrat-Italic-VF.woff2") format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:"League Gothic";src:url("../assets/fontes/LeagueGothic-Regular.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Lora";src:url("../assets/fontes/Lora-VF.woff2") format("woff2");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Lora";src:url("../assets/fontes/Lora-Italic-VF.woff2") format("woff2");font-weight:400 700;font-style:italic}
+:root{
+  --vermelho:#b41926;
+  --vermelho-escuro:#8b0000;
+  --azul-profundo:#03223f;
+  --azul:#003366;
+  --creme:#f8f7f3;
+  --cinza-claro:#f5f5f5;
+  --branco:#ffffff;
+  --preto:#000000;
+  --grafite:#252525;
+  --cinza-grafismo:#acacac;
+  --cinza-janela:#dbdbdb;
+  --vermelho-degrade-fim:#791119;
+  --vermelho-alerta:#ce000d;
+  --vermelho-logotipo:#da251d;
+  --vermelho-monograma:#c61e25;
+  --dourado:#e19f41;
+  --cias-azul:#2469e0;
+  --cias-vermelho:#d70101;
+  --cias-amarelo:#faca76;
+  --cias-coral:#ef5e61;
+  --margem-slide:108px;
+  --margem-arte:97px;
+  --recuo-caixa:36px;
+  --recuo-pilula:35px;
+  --recuo-etiqueta:20px;
+  --altura-rodape:138px;
+  --altura-pilula:90px;
+  --raio-caixa:10px;
+  --raio-etiqueta:20px;
+  --raio-cartao:31px;
+  --raio-painel:48px;
+  --raio-pilula:999px;
+  --degrade-capa:linear-gradient(90deg, #b41926 0%, #a61723 50%, #791119 100%);
+  --font-texto:"Montserrat", Arial, sans-serif;
+  --font-impacto:"League Gothic", "Arial Narrow", sans-serif;
+  --font-serifa:"Lora", Georgia, serif;
+  --font-nome-traduzido:"Times New Roman", Times, serif;
+}
+
+/* Componentes ICM. Medidas na escala da arte: 1080 x 1350 (feed) ou 1920 x 1080 (apresentacao). */
+.icm-assinatura{display:inline-flex;flex-direction:column;align-items:center;gap:14px;color:var(--vermelho);font:700 24px/1.2 var(--font-texto);letter-spacing:.28em;text-transform:uppercase;text-align:center}
+.icm-assinatura img{display:block;width:227px;height:auto}
+.icm-assinatura span{margin-right:-.28em}
+.icm-assinatura--branca{color:var(--branco)}
+.icm-etiqueta{display:inline-block;padding:10px var(--recuo-etiqueta);border-radius:var(--raio-etiqueta);background:var(--vermelho);color:var(--branco);font:500 51px/1.2 var(--font-texto);text-transform:uppercase}
+.icm-pilula{display:inline-flex;align-items:center;justify-content:center;min-height:var(--altura-pilula);box-sizing:border-box;padding:0 60px;border-radius:var(--raio-pilula);background:var(--vermelho);color:var(--branco);font:700 44px/1.2 var(--font-texto)}
+.icm-pilula--azul{background:var(--azul-profundo)}
+.icm-pilula--contorno{min-height:63px;padding:0 var(--recuo-pilula);background:none;border:2px solid var(--vermelho);color:var(--preto);font-weight:400;font-size:39px}
+.icm-pilula--contorno-branco{min-height:63px;padding:0 var(--recuo-pilula);background:none;border:2px solid var(--branco);font-weight:400;font-size:39px}
+.icm-selo{position:relative;display:inline-block;padding:22px 34px;color:var(--vermelho);font:700 44px/1.2 var(--font-texto)}
+.icm-selo::before,.icm-selo::after{content:"";position:absolute;width:150px;height:78px;box-sizing:border-box}
+.icm-selo::before{right:0;top:0;border-top:2px solid;border-right:2px solid;border-top-right-radius:46px}
+.icm-selo::after{left:0;bottom:0;border-bottom:2px solid;border-left:2px solid;border-bottom-left-radius:46px}
+.icm-selo--branco{color:var(--branco)}
+.icm-rodape{display:flex;align-items:center;justify-content:center;height:var(--altura-rodape);background:var(--vermelho)}
+.icm-rodape .icm-assinatura{gap:12px}
+.icm-rodape .icm-assinatura img{width:200px}
+.icm-importante{border:5px solid var(--vermelho-alerta);border-radius:var(--raio-caixa);padding:14px var(--recuo-caixa);background:var(--branco);color:var(--preto);font:italic 500 35px/63px var(--font-texto)}
+.icm-importante b{font-style:normal;font-weight:500}
+.icm-destaque{display:inline-flex;flex-direction:column;align-items:center;gap:10px;font:500 24px/1.2 var(--font-texto);color:var(--preto)}
+.icm-destaque i{display:flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;background:var(--vermelho-escuro);box-shadow:0 0 0 7px var(--branco),0 0 0 11px var(--cinza-janela);overflow:hidden}
+.icm-destaque img{width:104px;height:auto}
+.icm-destaque--vermelho i{background:var(--vermelho)}
+.icm-destaque--azul i{background:var(--azul-profundo)}
+.icm-versiculo{margin:0;color:var(--preto);font:italic 400 36px/1.5 var(--font-serifa);text-align:center}
+.icm-versiculo cite{display:block;margin-top:12px;color:var(--vermelho);font:700 28px/1.3 var(--font-texto)}
+.icm-versiculo--branco,.icm-versiculo--branco cite{color:var(--branco)}
+.icm-arte{position:relative;width:1080px;height:1350px;box-sizing:border-box;padding:70px var(--margem-arte);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;background:var(--creme);color:var(--preto);font:500 36px/1.4 var(--font-texto)}
+.icm-arte h2{margin:0;font:400 158px/1 var(--font-impacto);text-transform:uppercase}
+.icm-arte .sobre{font:italic 400 44px/1.2 var(--font-texto);text-transform:uppercase}
+.icm-arte .hora{font:500 90px/1.1 var(--font-texto);color:var(--vermelho)}
+.icm-arte .banco{position:absolute;left:0;width:1080px;height:260px;mix-blend-mode:multiply}
+.icm-arte--vermelha{background:var(--degrade-capa);color:var(--branco)}
+.icm-arte--azul{background:var(--azul-profundo);color:var(--branco)}
+.icm-arte--azul .hora{color:var(--dourado)}
+/* esconde a borda do recorte da madeira no fundo claro */
+.icm-arte .banco{-webkit-mask-image:linear-gradient(transparent 0,#000 10%,#000 74%,transparent 98%);mask-image:linear-gradient(transparent 0,#000 10%,#000 74%,transparent 98%)}
