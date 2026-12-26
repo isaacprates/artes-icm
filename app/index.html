@@ -2,9 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#b41926">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Artes ICM">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <title>Gerador de Artes ICM — Design System Oficial</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="./tailwindcss.min.js"></script>
   <style>
     
     @font-face{font-family:"Montserrat";src:url("../convite-icm/assets/fontes/Montserrat-VF.woff2") format("woff2");font-weight:100 900;font-style:normal}
@@ -699,6 +706,25 @@
       return out.subarray(0, outPos);
     }
 
+    let fullBiblePromise = null;
+    function loadFullBibleFromFile() {
+      if (fullBibleBooks) return Promise.resolve(true);
+      if (fullBiblePromise) return fullBiblePromise;
+      fullBiblePromise = fetch('./biblia-arc.deflate')
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(buf => {
+          const raw = inflateRaw(new Uint8Array(buf));
+          fullBibleBooks = JSON.parse(new TextDecoder('utf-8').decode(raw));
+          el.bibleStatusBadge.textContent = 'ARC · 66 livros prontos';
+          return true;
+        })
+        .catch(() => false);
+      return fullBiblePromise;
+    }
+
     function ensureFullBibleLoaded() {
       if (fullBibleBooks) return true;
       if (typeof BIBLE_ARC_DEFLATE_B64 === 'string' && BIBLE_ARC_DEFLATE_B64.length > 0) {
@@ -892,7 +918,7 @@
         return;
       }
 
-      // Use full 66-book pure-JS ARC Bible if embedded
+      // Use full 66-book pure-JS ARC Bible if already loaded
       if (ensureFullBibleLoaded()) {
         const full = searchFullBible(q);
         if (full) {
@@ -901,23 +927,16 @@
         }
       }
 
-      // Instant curated fallback + remote API upgrade on Cloud Run
+      // Instant curated fallback while biblia-arc.deflate finishes loading
       const local = searchLocalCurated(q);
       renderBibleResults(local.label, local.items);
 
       if (HAS_REMOTE_BIBLE_API) {
         const seq = ++remoteSearchSeq;
-        try {
-          const res = await fetch(`/api/biblia?q=${encodeURIComponent(q)}`);
-          if (!res.ok) return;
-          const data = await res.json();
-          if (seq !== remoteSearchSeq) return;
-          if (data && Array.isArray(data.items) && data.items.length > 0) {
-            el.bibleStatusBadge.textContent = 'ARC · 66 livros';
-            renderBibleResults(data.label || 'Resultados na Bíblia ARC completa', data.items);
-          }
-        } catch {
-          // Keep instant local results silently
+        const ok = await loadFullBibleFromFile();
+        if (ok && seq === remoteSearchSeq) {
+          const full = searchFullBible(q);
+          if (full) renderBibleResults(full.label, full.items);
         }
       }
     }
@@ -1699,7 +1718,14 @@
       bindEvents();
       await preloadAssets();
       render();
-      setTimeout(() => { ensureFullBibleLoaded(); }, 20);
+      setTimeout(() => {
+        if (!ensureFullBibleLoaded() && HAS_REMOTE_BIBLE_API) {
+          loadFullBibleFromFile();
+        }
+      }, 20);
+      if ('serviceWorker' in navigator && HAS_REMOTE_BIBLE_API) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     })();
   </script>
 </body>
