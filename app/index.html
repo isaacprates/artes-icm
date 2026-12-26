@@ -202,7 +202,7 @@
           <div class="flex items-center justify-between">
             <label for="mostrarVersiculo" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] cursor-pointer select-none">Versículo Bíblico (ARC)</label>
             <div class="flex items-center gap-2">
-              <span id="bibleStatusBadge" class="text-[11px] text-[var(--muted-foreground)]">Carregando ARC...</span>
+              <span id="bibleStatusBadge" class="text-[11px] text-emerald-500 font-medium">ARC · Pronta</span>
               <input id="mostrarVersiculo" type="checkbox" checked class="w-4 h-4 accent-[#b41926] cursor-pointer">
             </div>
           </div>
@@ -301,7 +301,8 @@
       bancoMadeira: '../convite-icm/assets/Elementos/banco-madeira.jpg'
     };
 
-    const BIBLE_ARC_GZ_B64 = "";
+    const CURATED_ARC = [{"ab":"1co","b":"1 Coríntios","c":15,"v1":58,"v2":58,"ref":"1 Coríntios 15:58","text":"Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.","tags":["vigilia","lema","trabalho","firmeza"]},{"ab":"ap","b":"Apocalipse","c":22,"v1":20,"v2":20,"ref":"Apocalipse 22:20","text":"Aquele que testifica estas coisas diz: Certamente, cedo venho. Amém! Ora, vem, Senhor Jesus!","tags":["vigilia","maranata","volta"]},{"ab":"ap","b":"Apocalipse","c":22,"v1":17,"v2":17,"ref":"Apocalipse 22:17","text":"E o Espírito e a esposa dizem: Vem! E quem ouve diga: Vem! E quem tem sede venha; e quem quiser tome de graça da água da vida.","tags":["vigilia","maranata","evangelistico"]},{"ab":"ap","b":"Apocalipse","c":22,"v1":12,"v2":12,"ref":"Apocalipse 22:12","text":"E eis que cedo venho, e o meu galardão está comigo para dar a cada um segundo a sua obra.","tags":["vigilia","volta"]},{"ab":"ap","b":"Apocalipse","c":3,"v1":11,"v2":11,"ref":"Apocalipse 3:11","text":"Eis que venho sem demora; guarda o que tens, para que ninguém tome a tua coroa.","tags":["vigilia","volta","firmeza"]},{"ab":"mt","b":"Mateus","c":25,"v1":13,"v2":13,"ref":"Mateus 25:13","text":"Vigiai, pois, porque não sabeis o Dia nem a hora em que o Filho do Homem há de vir.","tags":["vigilia","volta"]},{"ab":"mt","b":"Mateus","c":24,"v1":42,"v2":42,"ref":"Mateus 24:42","text":"Vigiai, pois, porque não sabeis a que hora há de vir o vosso Senhor.","tags":["vigilia","volta"]},{"ab":"mc","b":"Marcos","c":13,"v1":33,"v2":33,"ref":"Marcos 13:33","text":"Olhai, vigiai e orai, porque não sabeis quando chegará o tempo.","tags":["vigilia","oracao"]},{"ab":"lc","b":"Lucas","c":12,"v1":37,"v2":37,"ref":"Lucas 12:37","text":"Bem-aventurados aqueles servos, os quais, quando o Senhor vier, achar vigiando! Em verdade vos digo que se cingirá, e os fará assentar à mesa, e, chegando-se, os servirá.","tags":["vigilia","volta"]},{"ab":"1ts","b":"1 Tessalonicenses","c":4,"v1":16,"v2":17,"ref":"1 Tessalonicenses 4:16-17","text":"Porque o mesmo Senhor descerá do céu com alarido, e com voz de arcanjo, e com a trombeta de Deus; e os que morreram em Cristo ressuscitarão primeiro; depois, nós, os que ficarmos vivos, seremos arrebatados juntamente com eles nas nuvens, a encontrar o Senhor nos ares, e assim estaremos sempre com o Senhor.","tags":["vigilia","volta","arrebatamento"]},{"ab":"1ts","b":"1 Tessalonicenses","c":5,"v1":6,"v2":6,"ref":"1 Tessalonicenses 5:6","text":"Não durmamos, pois, como os demais, mas vigiemos e sejamos sóbrios.","tags":["vigilia"]},{"ab":"is","b":"Isaías","c":62,"v1":6,"v2":6,"ref":"Isaías 62:6","text":"Ó Jerusalém! Sobre os teus muros pus guardas, que todo o dia e toda a noite se não calarão; ó vós que fazeis menção do Senhor, não haja silêncio em vós,","tags":["vigilia","oracao"]},{"ab":"1co","b":"1 Coríntios","c":16,"v1":13,"v2":13,"ref":"1 Coríntios 16:13","text":"Vigiai, estai firmes na fé, portai-vos varonilmente e fortalecei-vos.","tags":["vigilia","firmeza","jovens"]},{"ab":"1co","b":"1 Coríntios","c":11,"v1":26,"v2":26,"ref":"1 Coríntios 11:26","text":"Porque, todas as vezes que comerdes este pão e beberdes este cálice, anunciais a morte do Senhor, até que venha.","tags":["ceia","volta"]},{"ab":"1co","b":"1 Coríntios","c":11,"v1":24,"v2":24,"ref":"1 Coríntios 11:24","text":"e, tendo dado graças, o partiu e disse: Tomai, comei; isto é o meu corpo que é partido por vós; fazei isto em memória de mim.","tags":["ceia"]},{"ab":"1co","b":"1 Coríntios","c":11,"v1":25,"v2":25,"ref":"1 Coríntios 11:25","text":"Semelhantemente também, depois de cear, tomou o cálice, dizendo: Este cálice é o Novo Testamento no meu sangue; fazei isto, todas as vezes que beberdes, em memória de mim.","tags":["ceia"]},{"ab":"1co","b":"1 Coríntios","c":11,"v1":28,"v2":28,"ref":"1 Coríntios 11:28","text":"Examine-se, pois, o homem a si mesmo, e assim coma deste pão, e beba deste cálice.","tags":["ceia"]},{"ab":"lc","b":"Lucas","c":22,"v1":19,"v2":19,"ref":"Lucas 22:19","text":"E, tomando o pão e havendo dado graças, partiu- o e deu-lho, dizendo: Isto é o meu corpo, que por vós é dado; fazei isso em memória de mim.","tags":["ceia"]},{"ab":"mt","b":"Mateus","c":26,"v1":26,"v2":26,"ref":"Mateus 26:26","text":"Enquanto comiam, Jesus tomou o pão, e, abençoando- o, o partiu, e o deu aos discípulos, e disse: Tomai, comei, isto é o meu corpo.","tags":["ceia"]},{"ab":"jo","b":"João","c":6,"v1":35,"v2":35,"ref":"João 6:35","text":"E Jesus lhes disse: Eu sou o pão da vida; aquele que vem a mim não terá fome; e quem crê em mim nunca terá sede.","tags":["ceia","evangelistico"]},{"ab":"jo","b":"João","c":6,"v1":48,"v2":48,"ref":"João 6:48","text":"Eu sou o pão da vida.","tags":["ceia"]},{"ab":"jo","b":"João","c":6,"v1":51,"v2":51,"ref":"João 6:51","text":"Eu sou o pão vivo que desceu do céu; se alguém comer desse pão, viverá para sempre; e o pão que eu der é a minha carne, que eu darei pela vida do mundo.","tags":["ceia"]},{"ab":"jr","b":"Jeremias","c":33,"v1":3,"v2":3,"ref":"Jeremias 33:3","text":"Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes.","tags":["oracao","madrugada"]},{"ab":"sl","b":"Salmos","c":63,"v1":1,"v2":1,"ref":"Salmos 63:1","text":"Ó Deus, tu és o meu Deus; de madrugada te buscarei; a minha alma tem sede de ti; a minha carne te deseja muito em uma terra seca e cansada, onde não há água,","tags":["oracao","madrugada"]},{"ab":"sl","b":"Salmos","c":5,"v1":3,"v2":3,"ref":"Salmos 5:3","text":"Pela manhã, ouvirás a minha voz, ó Senhor; pela manhã, me apresentarei a ti, e vigiarei.","tags":["oracao","madrugada"]},{"ab":"sl","b":"Salmos","c":122,"v1":1,"v2":1,"ref":"Salmos 122:1","text":"Alegrei-me quando me disseram: Vamos à Casa do Senhor!","tags":["oracao","culto","alegria"]},{"ab":"mt","b":"Mateus","c":18,"v1":20,"v2":20,"ref":"Mateus 18:20","text":"Porque onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles.","tags":["oracao","culto"]},{"ab":"mt","b":"Mateus","c":7,"v1":7,"v2":7,"ref":"Mateus 7:7","text":"Pedi, e dar-se-vos-á; buscai e encontrareis; batei, e abrir-se-vos-á.","tags":["oracao"]},{"ab":"mt","b":"Mateus","c":21,"v1":22,"v2":22,"ref":"Mateus 21:22","text":"E tudo o que pedirdes na oração, crendo, o recebereis.","tags":["oracao","fe"]},{"ab":"1ts","b":"1 Tessalonicenses","c":5,"v1":17,"v2":17,"ref":"1 Tessalonicenses 5:17","text":"Orai sem cessar.","tags":["oracao"]},{"ab":"fp","b":"Filipenses","c":4,"v1":6,"v2":7,"ref":"Filipenses 4:6-7","text":"Não estejais inquietos por coisa alguma; antes, as vossas petições sejam em tudo conhecidas diante de Deus, pela oração e súplicas, com ação de graças. E a paz de Deus, que excede todo o entendimento, guardará os vossos corações e os vossos sentimentos em Cristo Jesus.","tags":["oracao","paz","esperanca"]},{"ab":"tg","b":"Tiago","c":5,"v1":16,"v2":16,"ref":"Tiago 5:16","text":"Confessai as vossas culpas uns aos outros e orai uns pelos outros, para que sareis; a oração feita por um justo pode muito em seus efeitos.","tags":["oracao","cura"]},{"ab":"2cr","b":"2 Crônicas","c":7,"v1":14,"v2":14,"ref":"2 Crônicas 7:14","text":"e se o meu povo, que se chama pelo meu nome, se humilhar, e orar, e buscar a minha face, e se converter dos seus maus caminhos, então, eu ouvirei dos céus, e perdoarei os seus pecados, e sararei a sua terra.","tags":["oracao","cura"]},{"ab":"sl","b":"Salmos","c":145,"v1":18,"v2":18,"ref":"Salmos 145:18","text":"Perto está o Senhor de todos os que o invocam, de todos os que o invocam em verdade.","tags":["oracao"]},{"ab":"rm","b":"Romanos","c":12,"v1":12,"v2":12,"ref":"Romanos 12:12","text":"alegrai-vos na esperança, sede pacientes na tribulação, perseverai na oração;","tags":["oracao","esperanca"]},{"ab":"mt","b":"Mateus","c":11,"v1":28,"v2":28,"ref":"Mateus 11:28","text":"Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.","tags":["evangelistico","consolo"]},{"ab":"jo","b":"João","c":3,"v1":16,"v2":16,"ref":"João 3:16","text":"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.","tags":["evangelistico","salvacao"]},{"ab":"jo","b":"João","c":14,"v1":6,"v2":6,"ref":"João 14:6","text":"Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.","tags":["evangelistico","salvacao"]},{"ab":"jo","b":"João","c":8,"v1":12,"v2":12,"ref":"João 8:12","text":"Falou-lhes, pois, Jesus outra vez, dizendo: Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.","tags":["evangelistico"]},{"ab":"jo","b":"João","c":10,"v1":9,"v2":9,"ref":"João 10:9","text":"Eu sou a porta; se alguém entrar por mim, salvar-se-á, e entrará, e sairá, e achará pastagens.","tags":["evangelistico","salvacao"]},{"ab":"jo","b":"João","c":10,"v1":10,"v2":10,"ref":"João 10:10","text":"O ladrão não vem senão a roubar, a matar e a destruir; eu vim para que tenham vida e a tenham com abundância.","tags":["evangelistico"]},{"ab":"jo","b":"João","c":11,"v1":25,"v2":25,"ref":"João 11:25","text":"Disse-lhe Jesus: Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá;","tags":["evangelistico","esperanca"]},{"ab":"ap","b":"Apocalipse","c":3,"v1":20,"v2":20,"ref":"Apocalipse 3:20","text":"Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa e com ele cearei, e ele, comigo.","tags":["evangelistico","ceia"]},{"ab":"atos","b":"Atos","c":16,"v1":31,"v2":31,"ref":"Atos 16:31","text":"E eles disseram: Crê no Senhor Jesus Cristo e serás salvo, tu e a tua casa.","tags":["evangelistico","familia","salvacao"]},{"ab":"atos","b":"Atos","c":4,"v1":12,"v2":12,"ref":"Atos 4:12","text":"E em nenhum outro há salvação, porque também debaixo do céu nenhum outro nome há, dado entre os homens, pelo qual devamos ser salvos.","tags":["evangelistico","salvacao"]},{"ab":"rm","b":"Romanos","c":10,"v1":9,"v2":9,"ref":"Romanos 10:9","text":"a saber: Se, com a tua boca, confessares ao Senhor Jesus e, em teu coração, creres que Deus o ressuscitou dos mortos, serás salvo.","tags":["evangelistico","salvacao"]},{"ab":"rm","b":"Romanos","c":10,"v1":13,"v2":13,"ref":"Romanos 10:13","text":"Porque todo aquele que invocar o nome do Senhor será salvo.","tags":["evangelistico","salvacao"]},{"ab":"is","b":"Isaías","c":55,"v1":6,"v2":6,"ref":"Isaías 55:6","text":"Buscai ao Senhor enquanto se pode achar, invocai-o enquanto está perto.","tags":["evangelistico","oracao"]},{"ab":"is","b":"Isaías","c":1,"v1":18,"v2":18,"ref":"Isaías 1:18","text":"Vinde, então, e argui-me, diz o Senhor; ainda que os vossos pecados sejam como a escarlata, eles se tornarão brancos como a neve; ainda que sejam vermelhos como o carmesim, se tornarão como a branca lã.","tags":["evangelistico"]},{"ab":"2co","b":"2 Coríntios","c":5,"v1":17,"v2":17,"ref":"2 Coríntios 5:17","text":"Assim que, se alguém está em Cristo, nova criatura é: as coisas velhas já passaram; eis que tudo se fez novo.","tags":["evangelistico","salvacao"]},{"ab":"ef","b":"Efésios","c":2,"v1":8,"v2":8,"ref":"Efésios 2:8","text":"Porque pela graça sois salvos, por meio da fé; e isso não vem de vós; é dom de Deus.","tags":["evangelistico","fe"]},{"ab":"mc","b":"Marcos","c":16,"v1":15,"v2":15,"ref":"Marcos 16:15","text":"E disse-lhes: Ide por todo o mundo, pregai o evangelho a toda criatura.","tags":["evangelistico"]},{"ab":"pv","b":"Provérbios","c":31,"v1":30,"v2":30,"ref":"Provérbios 31:30","text":"Enganosa é a graça, e vaidade, a formosura, mas a mulher que teme ao Senhor, essa será louvada. Tau.","tags":["senhoras","familia"]},{"ab":"pv","b":"Provérbios","c":31,"v1":10,"v2":10,"ref":"Provérbios 31:10","text":"Mulher virtuosa, quem a achará? O seu valor muito excede o de rubins. Bete.","tags":["senhoras"]},{"ab":"pv","b":"Provérbios","c":14,"v1":1,"v2":1,"ref":"Provérbios 14:1","text":"Toda mulher sábia edifica a sua casa, mas a tola derriba-a com as suas mãos.","tags":["senhoras","familia"]},{"ab":"lc","b":"Lucas","c":1,"v1":45,"v2":45,"ref":"Lucas 1:45","text":"Bem-aventurada a que creu, pois hão de cumprir-se as coisas que da parte do Senhor lhe foram ditas!","tags":["senhoras","fe"]},{"ab":"js","b":"Josué","c":24,"v1":15,"v2":15,"ref":"Josué 24:15","text":"Porém, se vos parece mal aos vossos olhos servir ao Senhor, escolhei hoje a quem sirvais: se os deuses a quem serviram vossos pais, que estavam dalém do rio, ou os deuses dos amorreus, em cuja terra habitais; porém eu e a minha casa serviremos ao Senhor.","tags":["senhoras","familia"]},{"ab":"sl","b":"Salmos","c":127,"v1":1,"v2":1,"ref":"Salmos 127:1","text":"Se o Senhor não edificar a casa, em vão trabalham os que edificam; se o Senhor não guardar a cidade, em vão vigia a sentinela.","tags":["senhoras","familia"]},{"ab":"sl","b":"Salmos","c":128,"v1":1,"v2":2,"ref":"Salmos 128:1-2","text":"Bem-aventurado aquele que teme ao Senhor e anda nos seus caminhos! Pois comerás do trabalho das tuas mãos, feliz serás, e te irá bem.","tags":["senhoras","familia"]},{"ab":"rt","b":"Rute","c":1,"v1":16,"v2":16,"ref":"Rute 1:16","text":"Disse, porém, Rute: Não me instes para que te deixe e me afaste de ti; porque, aonde quer que tu fores, irei eu e, onde quer que pousares à noite, ali pousarei eu; o teu povo é o meu povo, o teu Deus é o meu Deus.","tags":["senhoras","familia"]},{"ab":"pv","b":"Provérbios","c":3,"v1":5,"v2":6,"ref":"Provérbios 3:5-6","text":"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.","tags":["senhoras","jovens","esperanca"]},{"ab":"ec","b":"Eclesiastes","c":12,"v1":1,"v2":1,"ref":"Eclesiastes 12:1","text":"Lembra-te do teu Criador nos dias da tua mocidade, antes que venham os maus dias, e cheguem os anos dos quais venhas a dizer: Não tenho neles contentamento;","tags":["jovens","cias"]},{"ab":"1tm","b":"1 Timóteo","c":4,"v1":12,"v2":12,"ref":"1 Timóteo 4:12","text":"Ninguém despreze a tua mocidade; mas sê o exemplo dos fiéis, na palavra, no trato, no amor, no espírito, na fé, na pureza.","tags":["jovens"]},{"ab":"sl","b":"Salmos","c":119,"v1":9,"v2":9,"ref":"Salmos 119:9","text":"Como purificará o jovem o seu caminho? Observando- o conforme a tua palavra.","tags":["jovens"]},{"ab":"sl","b":"Salmos","c":119,"v1":105,"v2":105,"ref":"Salmos 119:105","text":"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.","tags":["jovens","cias","palavra"]},{"ab":"sl","b":"Salmos","c":119,"v1":11,"v2":11,"ref":"Salmos 119:11","text":"Escondi a tua palavra no meu coração, para eu não pecar contra ti.","tags":["jovens","cias","palavra"]},{"ab":"pv","b":"Provérbios","c":22,"v1":6,"v2":6,"ref":"Provérbios 22:6","text":"Instrui o menino no caminho em que deve andar, e, até quando envelhecer, não se desviará dele.","tags":["jovens","cias","familia"]},{"ab":"mt","b":"Mateus","c":19,"v1":14,"v2":14,"ref":"Mateus 19:14","text":"Jesus, porém, disse: Deixai os pequeninos e não os estorveis de vir a mim, porque dos tais é o Reino dos céus.","tags":["jovens","cias"]},{"ab":"1jo","b":"1 João","c":2,"v1":14,"v2":14,"ref":"1 João 2:14","text":"Eu vos escrevi, pais, porque já conhecestes aquele que é desde o princípio. Eu vos escrevi, jovens, porque sois fortes, e a palavra de Deus está em vós, e já vencestes o maligno.","tags":["jovens"]},{"ab":"jr","b":"Jeremias","c":1,"v1":7,"v2":7,"ref":"Jeremias 1:7","text":"Mas o Senhor me disse: Não digas: Eu sou uma criança; porque, aonde quer que eu te enviar, irás; e tudo quanto te mandar dirás.","tags":["jovens"]},{"ab":"sl","b":"Salmos","c":127,"v1":3,"v2":3,"ref":"Salmos 127:3","text":"Eis que os filhos são herança do Senhor, e o fruto do ventre, o seu galardão.","tags":["cias","familia"]},{"ab":"sl","b":"Salmos","c":23,"v1":1,"v2":1,"ref":"Salmos 23:1","text":"O Senhor é o meu pastor; nada me faltará.","tags":["esperanca","consolo"]},{"ab":"sl","b":"Salmos","c":23,"v1":1,"v2":3,"ref":"Salmos 23:1-3","text":"O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas. Refrigera a minha alma; guia-me pelas veredas da justiça por amor do seu nome.","tags":["esperanca","consolo"]},{"ab":"sl","b":"Salmos","c":27,"v1":1,"v2":1,"ref":"Salmos 27:1","text":"O Senhor é a minha luz e a minha salvação; a quem temerei? O Senhor é a força da minha vida; de quem me recearei?","tags":["esperanca","fe"]},{"ab":"sl","b":"Salmos","c":34,"v1":8,"v2":8,"ref":"Salmos 34:8","text":"Provai e vede que o Senhor é bom; bem-aventurado o homem que nele confia.","tags":["esperanca","gratidao"]},{"ab":"sl","b":"Salmos","c":37,"v1":4,"v2":4,"ref":"Salmos 37:4","text":"Deleita-te também no Senhor, e ele te concederá o que deseja o teu coração.","tags":["esperanca"]},{"ab":"sl","b":"Salmos","c":37,"v1":5,"v2":5,"ref":"Salmos 37:5","text":"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.","tags":["esperanca","fe"]},{"ab":"sl","b":"Salmos","c":46,"v1":1,"v2":1,"ref":"Salmos 46:1","text":"Deus é o nosso refúgio e fortaleza, socorro bem-presente na angústia.","tags":["esperanca","consolo"]},{"ab":"sl","b":"Salmos","c":91,"v1":1,"v2":2,"ref":"Salmos 91:1-2","text":"Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará. Direi do Senhor: Ele é o meu Deus, o meu refúgio, a minha fortaleza, e nele confiarei.","tags":["esperanca","protecao"]},{"ab":"sl","b":"Salmos","c":100,"v1":4,"v2":4,"ref":"Salmos 100:4","text":"Entrai pelas portas dele com louvor e em seus átrios, com hinos; louvai-o e bendizei o seu nome.","tags":["louvor","gratidao","esperanca"]},{"ab":"sl","b":"Salmos","c":103,"v1":1,"v2":2,"ref":"Salmos 103:1-2","text":"Bendize, ó minha alma, ao Senhor, e tudo o que há em mim bendiga o seu santo nome. Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.","tags":["louvor","gratidao"]},{"ab":"sl","b":"Salmos","c":118,"v1":1,"v2":1,"ref":"Salmos 118:1","text":"Louvai ao Senhor, porque ele é bom, porque a sua benignidade é para sempre.","tags":["gratidao","louvor"]},{"ab":"sl","b":"Salmos","c":121,"v1":1,"v2":2,"ref":"Salmos 121:1-2","text":"Elevo os olhos para os montes: de onde me virá o socorro? O meu socorro vem do Senhor, que fez o céu e a terra.","tags":["esperanca","consolo"]},{"ab":"sl","b":"Salmos","c":126,"v1":3,"v2":3,"ref":"Salmos 126:3","text":"Grandes coisas fez o Senhor por nós, e, por isso, estamos alegres.","tags":["gratidao","alegria"]},{"ab":"sl","b":"Salmos","c":133,"v1":1,"v2":1,"ref":"Salmos 133:1","text":"Oh! Quão bom e quão suave é que os irmãos vivam em união!","tags":["culto","familia"]},{"ab":"is","b":"Isaías","c":40,"v1":31,"v2":31,"ref":"Isaías 40:31","text":"Mas os que esperam no Senhor renovarão as suas forças e subirão com asas como águias; correrão e não se cansarão; caminharão e não se fatigarão.","tags":["esperanca","forca"]},{"ab":"is","b":"Isaías","c":41,"v1":10,"v2":10,"ref":"Isaías 41:10","text":"não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te esforço, e te ajudo, e te sustento com a destra da minha justiça.","tags":["esperanca","forca","consolo"]},{"ab":"is","b":"Isaías","c":43,"v1":2,"v2":2,"ref":"Isaías 43:2","text":"Quando passares pelas águas, estarei contigo, e, quando pelos rios, eles não te submergirão; quando passares pelo fogo, não te queimarás, nem a chama arderá em ti.","tags":["esperanca","consolo"]},{"ab":"is","b":"Isaías","c":53,"v1":5,"v2":5,"ref":"Isaías 53:5","text":"Mas ele foi ferido pelas nossas transgressões e moído pelas nossas iniquidades; o castigo que nos traz a paz estava sobre ele, e, pelas suas pisaduras, fomos sarados.","tags":["cura","ceia","evangelistico"]},{"ab":"jr","b":"Jeremias","c":29,"v1":11,"v2":11,"ref":"Jeremias 29:11","text":"Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.","tags":["esperanca"]},{"ab":"lm","b":"Lamentações","c":3,"v1":22,"v2":23,"ref":"Lamentações 3:22-23","text":"As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.","tags":["esperanca","gratidao"]},{"ab":"hc","b":"Habacuque","c":3,"v1":17,"v2":18,"ref":"Habacuque 3:17-18","text":"Porquanto, ainda que a figueira não floresça, nem haja fruto na vide; o produto da oliveira minta, e os campos não produzam mantimento; as ovelhas da malhada sejam arrebatadas, e nos currais não haja vacas, todavia, eu me alegrarei no Senhor, exultarei no Deus da minha salvação.","tags":["esperanca","fe"]},{"ab":"js","b":"Josué","c":1,"v1":9,"v2":9,"ref":"Josué 1:9","text":"Não to mandei eu? Esforça-te e tem bom ânimo; não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo, por onde quer que andares.","tags":["esperanca","forca","jovens"]},{"ab":"jo","b":"João","c":16,"v1":33,"v2":33,"ref":"João 16:33","text":"Tenho-vos dito isso, para que em mim tenhais paz; no mundo tereis aflições, mas tende bom ânimo; eu venci o mundo.","tags":["esperanca","paz"]},{"ab":"rm","b":"Romanos","c":8,"v1":28,"v2":28,"ref":"Romanos 8:28","text":"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados por seu decreto.","tags":["esperanca","fe"]},{"ab":"rm","b":"Romanos","c":8,"v1":31,"v2":31,"ref":"Romanos 8:31","text":"Que diremos, pois, a estas coisas? Se Deus é por nós, quem será contra nós?","tags":["esperanca","fe"]},{"ab":"rm","b":"Romanos","c":8,"v1":37,"v2":37,"ref":"Romanos 8:37","text":"Mas em todas estas coisas somos mais do que vencedores, por aquele que nos amou.","tags":["esperanca","fe"]},{"ab":"2co","b":"2 Coríntios","c":12,"v1":9,"v2":9,"ref":"2 Coríntios 12:9","text":"E disse-me: A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza. De boa vontade, pois, me gloriarei nas minhas fraquezas, para que em mim habite o poder de Cristo.","tags":["esperanca","forca"]},{"ab":"fp","b":"Filipenses","c":4,"v1":13,"v2":13,"ref":"Filipenses 4:13","text":"Posso todas as coisas naquele que me fortalece.","tags":["esperanca","forca"]},{"ab":"hb","b":"Hebreus","c":11,"v1":1,"v2":1,"ref":"Hebreus 11:1","text":"Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que se não veem.","tags":["fe","esperanca"]},{"ab":"hb","b":"Hebreus","c":13,"v1":8,"v2":8,"ref":"Hebreus 13:8","text":"Jesus Cristo é o mesmo ontem, e hoje, e eternamente.","tags":["esperanca","fe"]},{"ab":"1pe","b":"1 Pedro","c":5,"v1":7,"v2":7,"ref":"1 Pedro 5:7","text":"lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.","tags":["esperanca","consolo","oracao"]},{"ab":"1jo","b":"1 João","c":4,"v1":8,"v2":8,"ref":"1 João 4:8","text":"Aquele que não ama não conhece a Deus, porque Deus é amor.","tags":["evangelistico","familia"]},{"ab":"nm","b":"Números","c":6,"v1":24,"v2":26,"ref":"Números 6:24-26","text":"O Senhor te abençoe e te guarde; o Senhor faça resplandecer o seu rosto sobre ti e tenha misericórdia de ti; o Senhor sobre ti levante o seu rosto e te dê a paz.","tags":["familia","esperanca"]},{"ab":"gn","b":"Gênesis","c":1,"v1":1,"v2":1,"ref":"Gênesis 1:1","text":"No princípio, criou Deus os céus e a terra.","tags":["palavra"]}];
+    const BIBLE_ARC_DEFLATE_B64 = "";
 
     const FORMATS = {
       feed: { w: 1080, h: 1350, label: '1080 × 1350 px', slug: 'whatsapp-feed' },
@@ -527,7 +528,8 @@
 
     const state = { ...PRESETS.vigilia };
     const loadedImages = {};
-    let bibleBooks = null; // [[abbrev, name, chapters[]], ...]
+    const HAS_REMOTE_BIBLE_API = typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:') && window.location.hostname !== '';
+    let fullBibleBooks = null; // [[abbrev, name, chapters[]], ...]
     let activeTopic = null;
 
     const canvas = document.getElementById('artCanvas');
@@ -564,40 +566,167 @@
       return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
 
-    async function gunzipBytes(uint8) {
-      const ds = new DecompressionStream('gzip');
-      const stream = new Blob([uint8]).stream().pipeThrough(ds);
-      const text = await new Response(stream).text();
-      return JSON.parse(text);
+    // Pure-JS RFC 1951 Inflate (no Blob, no Stream, no DecompressionStream)
+    function inflateRaw(src) {
+      const lenBase = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+      const lenExtra = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+      const distBase = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+      const distExtra = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+      const clOrder = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+
+      let pos = 0, bitBuf = 0, bitCnt = 0;
+      function bits(n) {
+        while (bitCnt < n) { bitBuf |= src[pos++] << bitCnt; bitCnt += 8; }
+        const val = bitBuf & ((1 << n) - 1);
+        bitBuf >>>= n; bitCnt -= n;
+        return val;
+      }
+
+      function buildTree(lengths) {
+        const counts = new Int32Array(16);
+        let maxBits = 0;
+        for (let i = 0; i < lengths.length; i++) {
+          const l = lengths[i];
+          if (l) { counts[l]++; if (l > maxBits) maxBits = l; }
+        }
+        const offs = new Int32Array(16);
+        let code = 0;
+        const firstCode = new Int32Array(16);
+        const firstSym = new Int32Array(16);
+        for (let b = 1; b <= maxBits; b++) {
+          code = (code + counts[b - 1]) << 1;
+          firstCode[b] = code;
+          offs[b] = offs[b - 1] + counts[b - 1];
+          firstSym[b] = offs[b];
+        }
+        const syms = new Int32Array(lengths.length);
+        for (let i = 0; i < lengths.length; i++) {
+          const l = lengths[i];
+          if (l) syms[offs[l]++] = i;
+        }
+        return { counts, firstCode, firstSym, syms, maxBits };
+      }
+
+      function decode(tree) {
+        let code = 0;
+        for (let len = 1; len <= tree.maxBits; len++) {
+          if (bitCnt === 0) { bitBuf = src[pos++]; bitCnt = 8; }
+          code = (code << 1) | (bitBuf & 1);
+          bitBuf >>>= 1; bitCnt--;
+          const diff = code - tree.firstCode[len];
+          if (diff >= 0 && diff < tree.counts[len]) {
+            return tree.syms[tree.firstSym[len] + diff];
+          }
+        }
+        throw new Error('Invalid Huffman code');
+      }
+
+      const fixedLit = new Uint8Array(288);
+      fixedLit.fill(8, 0, 144); fixedLit.fill(9, 144, 256); fixedLit.fill(7, 256, 280); fixedLit.fill(8, 280, 288);
+      const fixedLitTree = buildTree(fixedLit);
+      const fixedDist = new Uint8Array(32).fill(5);
+      const fixedDistTree = buildTree(fixedDist);
+
+      let out = new Uint8Array(src.length * 4);
+      let outPos = 0;
+      function ensure(extra) {
+        if (outPos + extra <= out.length) return;
+        let nextLen = out.length * 2;
+        while (nextLen < outPos + extra) nextLen *= 2;
+        const next = new Uint8Array(nextLen);
+        next.set(out.subarray(0, outPos));
+        out = next;
+      }
+
+      let bfinal = 0;
+      while (!bfinal) {
+        bfinal = bits(1);
+        const btype = bits(2);
+        if (btype === 0) {
+          bitBuf = 0; bitCnt = 0;
+          const len = src[pos] | (src[pos + 1] << 8);
+          pos += 4;
+          ensure(len);
+          out.set(src.subarray(pos, pos + len), outPos);
+          pos += len; outPos += len;
+        } else if (btype === 1 || btype === 2) {
+          let litTree = fixedLitTree, distTree = fixedDistTree;
+          if (btype === 2) {
+            const hlit = bits(5) + 257;
+            const hdist = bits(5) + 1;
+            const hclen = bits(4) + 4;
+            const clLens = new Uint8Array(19);
+            for (let i = 0; i < hclen; i++) clLens[clOrder[i]] = bits(3);
+            const clTree = buildTree(clLens);
+            const allLens = new Uint8Array(hlit + hdist);
+            let idx = 0;
+            while (idx < allLens.length) {
+              const sym = decode(clTree);
+              if (sym < 16) allLens[idx++] = sym;
+              else if (sym === 16) {
+                const rep = bits(2) + 3, val = allLens[idx - 1];
+                for (let r = 0; r < rep; r++) allLens[idx++] = val;
+              } else if (sym === 17) {
+                idx += bits(3) + 3;
+              } else {
+                idx += bits(7) + 11;
+              }
+            }
+            litTree = buildTree(allLens.subarray(0, hlit));
+            distTree = buildTree(allLens.subarray(hlit));
+          }
+          while (true) {
+            const sym = decode(litTree);
+            if (sym < 256) {
+              ensure(1);
+              out[outPos++] = sym;
+            } else if (sym === 256) {
+              break;
+            } else {
+              const li = sym - 257;
+              const length = lenBase[li] + (lenExtra[li] ? bits(lenExtra[li]) : 0);
+              const di = decode(distTree);
+              const dist = distBase[di] + (distExtra[di] ? bits(distExtra[di]) : 0);
+              ensure(length);
+              let start = outPos - dist;
+              for (let i = 0; i < length; i++) out[outPos++] = out[start++];
+            }
+          }
+        } else {
+          throw new Error('Invalid DEFLATE block');
+        }
+      }
+      return out.subarray(0, outPos);
     }
 
-    async function loadBibleData() {
-      try {
-        if (typeof BIBLE_ARC_GZ_B64 === 'string' && BIBLE_ARC_GZ_B64.length > 0) {
-          const bin = atob(BIBLE_ARC_GZ_B64);
+    function ensureFullBibleLoaded() {
+      if (fullBibleBooks) return true;
+      if (typeof BIBLE_ARC_DEFLATE_B64 === 'string' && BIBLE_ARC_DEFLATE_B64.length > 0) {
+        try {
+          const bin = atob(BIBLE_ARC_DEFLATE_B64);
           const bytes = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          bibleBooks = await gunzipBytes(bytes);
-        } else {
-          const res = await fetch('./biblia-arc.json.gz');
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const buf = new Uint8Array(await res.arrayBuffer());
-          bibleBooks = await gunzipBytes(buf);
+          const raw = inflateRaw(bytes);
+          fullBibleBooks = JSON.parse(new TextDecoder('utf-8').decode(raw));
+          el.bibleStatusBadge.textContent = 'ARC · 66 livros prontos';
+          return true;
+        } catch (err) {
+          console.warn('Erro ao descompactar ARC:', err);
         }
-        el.bibleStatusBadge.textContent = 'ARC · 66 livros prontos';
-      } catch (err) {
-        el.bibleStatusBadge.textContent = 'ARC indisponível';
-        console.warn('Falha ao carregar Bíblia ARC:', err);
       }
+      return false;
     }
+
+    const BOOK_INDEX_TO_ABBREV = [
+      'gn','ex','lv','nm','dt','js','jz','rt','1sm','2sm','1rs','2rs','1cr','2cr','ed','ne','et','jó',
+      'sl','pv','ec','ct','is','jr','lm','ez','dn','os','jl','am','ob','jn','mq','na','hc','sf','ag','zc','ml',
+      'mt','mc','lc','jo','atos','rm','1co','2co','gl','ef','fp','cl','1ts','2ts','1tm','2tm','tt','fm','hb','tg',
+      '1pe','2pe','1jo','2jo','3jo','jd','ap'
+    ];
 
     function resolveBookIndex(rawToken, chapterNum) {
       const trimmed = rawToken.trim();
-      const lowerOriginal = trimmed.toLowerCase();
-      // Preserve explicit accented "jó"
-      if (lowerOriginal === 'jó') return 17;
-
-      // Handle Roman numerals at start (I, II, III)
+      if (trimmed.toLowerCase() === 'jó') return 17;
       let normalized = normStr(trimmed)
         .replace(/^iii\s+/, '3')
         .replace(/^ii\s+/, '2')
@@ -605,15 +734,12 @@
         .replace(/\s+/g, '')
         .replace(/[^a-z0-9]/g, '');
 
-      if (normalized === 'jo' && chapterNum && chapterNum > 21 && chapterNum <= 42) {
-        return 17; // Jó has 42 chapters, João has 21
-      }
+      if (normalized === 'jo' && chapterNum && chapterNum > 21 && chapterNum <= 42) return 17;
       if (normalized in BOOK_ALIASES) return BOOK_ALIASES[normalized];
 
-      // Prefix match against book names
-      if (bibleBooks && normalized.length >= 2) {
-        for (let i = 0; i < bibleBooks.length; i++) {
-          const bName = normStr(bibleBooks[i][1]).replace(/\s+/g, '');
+      if (fullBibleBooks && normalized.length >= 2) {
+        for (let i = 0; i < fullBibleBooks.length; i++) {
+          const bName = normStr(fullBibleBooks[i][1]).replace(/\s+/g, '');
           if (bName.startsWith(normalized)) return i;
         }
       }
@@ -621,70 +747,68 @@
     }
 
     function parseReference(query) {
-      const q = query.trim();
-      // Matches: "1 cor 15 58", "1co 15:58", "sl 121 1-2", "ap 22.20", "sl 23"
-      const m = q.match(/^([1-3iI]{0,3}\s*[a-zA-ZÀ-ÿ]+(?:\s+[a-zA-ZÀ-ÿ]+)?)\s+(\d+)(?:[\s:.,]+(\d+)(?:\s*[-a–]\s*(\d+))?)?$/);
+      // Normalize natural Portuguese connectors: "Isaías 9 vs 6", "Is cap 9 v. 6", "sl 121 versiculo 1 a 2"
+      let q = query.trim()
+        .replace(/\b(?:cap(?:[ií]tulo)?\.?)\s*(\d+)/gi, '$1')
+        .replace(/\b(?:vers[ií]culos?|vers\.?|vs\.?|v\.?)\s*(\d+)/gi, ':$1')
+        .replace(/\s*:\s*/g, ':')
+        .replace(/\s+/g, ' ');
+
+      const m = q.match(/^([1-3iI]{0,3}\s*[a-zA-ZÀ-ÿ]+(?:\s+[a-zA-ZÀ-ÿ]+)?)\s+(\d+)(?:[\s:.,]+(\d+)(?:\s*(?:[-–]|a|at[eé])\s*(\d+))?)?$/i);
       if (!m) return null;
       const chap = parseInt(m[2], 10);
       const bookIdx = resolveBookIndex(m[1], chap);
       if (bookIdx < 0) return null;
       const vStart = m[3] ? parseInt(m[3], 10) : null;
       const vEnd = m[4] ? parseInt(m[4], 10) : vStart;
-      return { bookIdx, chap, vStart, vEnd };
+      return { bookIdx, abbrev: BOOK_INDEX_TO_ABBREV[bookIdx], chap, vStart, vEnd };
     }
 
-    function lookupRefString(refStr) {
-      if (!bibleBooks) return null;
-      const parsed = parseReference(refStr);
-      if (!parsed) return null;
-      const book = bibleBooks[parsed.bookIdx];
-      const chapter = book[2][parsed.chap - 1];
-      if (!chapter) return null;
-
-      if (parsed.vStart === null) {
-        return chapter.slice(0, 12).map((text, idx) => ({
-          ref: `${book[1]} ${parsed.chap}:${idx + 1}`,
-          text
-        }));
-      }
-
-      const start = Math.max(1, parsed.vStart);
-      const end = Math.min(chapter.length, Math.max(start, parsed.vEnd || start));
-      if (start > chapter.length) return null;
-
-      const joined = chapter.slice(start - 1, end).join(' ');
-      const refLabel = start === end
-        ? `${book[1]} ${parsed.chap}:${start}`
-        : `${book[1]} ${parsed.chap}:${start}-${end}`;
-      return [{ ref: refLabel, text: joined }];
-    }
-
-    function searchBible(query) {
-      if (!bibleBooks) return { label: 'Aguarde o carregamento da Bíblia ARC...', items: [] };
+    function searchFullBible(query) {
       const q = query.trim();
-      if (!q) return { label: '', items: [] };
+      if (!q || !fullBibleBooks) return null;
 
-      // 1. Try exact or chapter reference lookup first
-      const refItems = lookupRefString(q);
-      if (refItems && refItems.length > 0) {
-        const label = refItems.length === 1
-          ? `Referência encontrada (ARC)`
-          : `${refItems.length} primeiros versículos do capítulo (ARC)`;
-        return { label, items: refItems };
+      // 1. Exact reference, range, or chapter lookup
+      const parsed = parseReference(q);
+      if (parsed) {
+        const book = fullBibleBooks[parsed.bookIdx];
+        const chapter = book && book[2][parsed.chap - 1];
+        if (chapter) {
+          if (parsed.vStart === null) {
+            return {
+              label: `${book[1]} ${parsed.chap} (ARC · primeiros versículos)`,
+              items: chapter.slice(0, 15).map((text, idx) => ({
+                ref: `${book[1]} ${parsed.chap}:${idx + 1}`,
+                text
+              }))
+            };
+          }
+          const start = Math.max(1, parsed.vStart);
+          const end = Math.min(chapter.length, Math.max(start, parsed.vEnd || start));
+          if (start <= chapter.length) {
+            const joined = chapter.slice(start - 1, end).join(' ');
+            const refLabel = start === end
+              ? `${book[1]} ${parsed.chap}:${start}`
+              : `${book[1]} ${parsed.chap}:${start}-${end}`;
+            return { label: 'Referência encontrada (ARC)', items: [{ ref: refLabel, text: joined }] };
+          }
+        }
       }
 
       // 2. Full-text search across all 31,105 verses (exact phrase first, then whole-word AND)
       const normPhrase = normStr(q).replace(/\s+/g, ' ').trim();
       const tokens = normPhrase.split(' ').filter(t => t.length >= 2);
-      if (tokens.length === 0) return { label: 'Digite pelo menos 2 letras ou uma referência (ex.: 1 cor 15 58)', items: [] };
+      if (tokens.length === 0) {
+        return { label: 'Digite uma referência (ex.: Isaías 9 vs 6) ou trecho do versículo', items: [] };
+      }
 
       const wordRegexes = tokens.map(t => new RegExp(`(?:^|[^a-z0-9])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`));
       const phraseMatches = [];
       const wordMatches = [];
       const MAX_RESULTS = 20;
 
-      for (let b = 0; b < bibleBooks.length; b++) {
-        const book = bibleBooks[b];
+      for (let b = 0; b < fullBibleBooks.length; b++) {
+        const book = fullBibleBooks[b];
         const chapters = book[2];
         for (let c = 0; c < chapters.length; c++) {
           const verses = chapters[c];
@@ -708,14 +832,94 @@
         }
       }
 
-      const matches = [...phraseMatches, ...wordMatches].slice(0, MAX_RESULTS);
-
-      const label = matches.length === 0
+      const items = [...phraseMatches, ...wordMatches].slice(0, MAX_RESULTS);
+      const label = items.length === 0
         ? 'Nenhum versículo encontrado na ARC para essa busca.'
-        : matches.length >= MAX_RESULTS
+        : items.length >= MAX_RESULTS
           ? `Mostrando os primeiros ${MAX_RESULTS} resultados na ARC`
-          : `${matches.length} resultado${matches.length > 1 ? 's' : ''} na ARC`;
-      return { label, items: matches };
+          : `${items.length} resultado${items.length > 1 ? 's' : ''} na ARC`;
+      return { label, items };
+    }
+
+    function searchLocalCurated(query) {
+      const q = query.trim();
+      if (!q) return { label: '', items: [] };
+
+      const parsed = parseReference(q);
+      if (parsed) {
+        const exact = CURATED_ARC.filter(v => {
+          if (v.ab !== parsed.abbrev || v.c !== parsed.chap) return false;
+          if (parsed.vStart === null) return true;
+          return v.v1 === parsed.vStart && (parsed.vEnd === null || v.v2 === parsed.vEnd || (parsed.vStart >= v.v1 && parsed.vStart <= v.v2));
+        });
+        if (exact.length > 0) {
+          return {
+            label: exact.length === 1 ? 'Referência encontrada (ARC)' : `${exact.length} versículos encontrados (ARC)`,
+            items: exact.map(v => ({ ref: v.ref, text: v.text }))
+          };
+        }
+      }
+
+      const normPhrase = normStr(q).replace(/\s+/g, ' ').trim();
+      const tokens = normPhrase.split(' ').filter(t => t.length >= 2);
+      if (tokens.length === 0) {
+        return { label: 'Digite uma referência (ex.: Isaías 9 vs 6) ou trecho', items: [] };
+      }
+
+      const phraseMatches = [];
+      const tokenMatches = [];
+      for (const v of CURATED_ARC) {
+        const hay = normStr(`${v.ref} ${v.text} ${(v.tags || []).join(' ')}`);
+        if (normStr(v.text).includes(normPhrase) || normStr(v.ref).includes(normPhrase)) {
+          phraseMatches.push({ ref: v.ref, text: v.text });
+        } else if (tokens.every(t => hay.includes(t))) {
+          tokenMatches.push({ ref: v.ref, text: v.text });
+        }
+      }
+
+      const items = [...phraseMatches, ...tokenMatches].slice(0, 20);
+      const label = items.length > 0
+        ? `${items.length} versículo${items.length > 1 ? 's' : ''} na biblioteca ARC`
+        : 'Nenhum versículo encontrado na ARC para essa busca.';
+      return { label, items };
+    }
+
+    let remoteSearchSeq = 0;
+    async function runBibleSearch(query) {
+      const q = query.trim();
+      if (!q) {
+        renderBibleResults('', []);
+        return;
+      }
+
+      // Use full 66-book pure-JS ARC Bible if embedded
+      if (ensureFullBibleLoaded()) {
+        const full = searchFullBible(q);
+        if (full) {
+          renderBibleResults(full.label, full.items);
+          return;
+        }
+      }
+
+      // Instant curated fallback + remote API upgrade on Cloud Run
+      const local = searchLocalCurated(q);
+      renderBibleResults(local.label, local.items);
+
+      if (HAS_REMOTE_BIBLE_API) {
+        const seq = ++remoteSearchSeq;
+        try {
+          const res = await fetch(`/api/biblia?q=${encodeURIComponent(q)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (seq !== remoteSearchSeq) return;
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            el.bibleStatusBadge.textContent = 'ARC · 66 livros';
+            renderBibleResults(data.label || 'Resultados na Bíblia ARC completa', data.items);
+          }
+        } catch {
+          // Keep instant local results silently
+        }
+      }
     }
 
     function renderBibleResults(metaText, items) {
@@ -757,18 +961,16 @@
     }
 
     function showTopic(topicKey) {
-      if (!bibleBooks) return;
       const topic = CURATED_TOPICS[topicKey];
       if (!topic) return;
       activeTopic = topicKey;
       document.querySelectorAll('.topic-btn').forEach(b => {
         b.classList.toggle('topic-active', b.dataset.topic === topicKey);
       });
-      const items = [];
-      topic.refs.forEach(r => {
-        const found = lookupRefString(r);
-        if (found && found[0]) items.push(found[0]);
-      });
+      const items = CURATED_ARC
+        .filter(v => (v.tags || []).includes(topicKey))
+        .slice(0, 12)
+        .map(v => ({ ref: v.ref, text: v.text }));
       renderBibleResults(`Sugestões ARC · ${topic.label}`, items);
     }
 
@@ -1429,9 +1631,8 @@
           return;
         }
         searchTimer = setTimeout(() => {
-          const { label, items } = searchBible(val);
-          renderBibleResults(label, items);
-        }, 90);
+          runBibleSearch(val);
+        }, 60);
       });
 
       el.clearSearchBtn.addEventListener('click', () => {
@@ -1496,8 +1697,9 @@
     (async () => {
       syncUI();
       bindEvents();
-      await Promise.all([preloadAssets(), loadBibleData()]);
+      await preloadAssets();
       render();
+      setTimeout(() => { ensureFullBibleLoaded(); }, 20);
     })();
   </script>
 </body>
