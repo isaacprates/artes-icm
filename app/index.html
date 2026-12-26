@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Artes ICM — Design System Oficial</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    
+    @font-face{font-family:"Montserrat";src:url("../convite-icm/assets/fontes/Montserrat-VF.woff2") format("woff2");font-weight:100 900;font-style:normal}
+    @font-face{font-family:"Montserrat";src:url("../convite-icm/assets/fontes/Montserrat-Italic-VF.woff2") format("woff2");font-weight:100 900;font-style:italic}
+    @font-face{font-family:"League Gothic";src:url("../convite-icm/assets/fontes/LeagueGothic-Regular.woff2") format("woff2");font-weight:400;font-style:normal}
+    @font-face{font-family:"Lora";src:url("../convite-icm/assets/fontes/Lora-VF.woff2") format("woff2");font-weight:400 700;font-style:normal}
+    @font-face{font-family:"Lora";src:url("../convite-icm/assets/fontes/Lora-Italic-VF.woff2") format("woff2");font-weight:400 700;font-style:italic}
+    :root {
+      --background: #f5f5f5;
+      --card: #ffffff;
+      --foreground: #18181b;
+      --muted-foreground: #52525b;
+      --border: #e4e4e7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f1115;
+        --card: #171a21;
+        --foreground: #f4f4f5;
+        --muted-foreground: #a1a1aa;
+        --border: #27272a;
+      }
+    }
+
+
+    .stage-checker {
+      background-image:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--foreground) 10%, transparent) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .icm-btn-primary {
+      background-color: #b41926;
+      color: #ffffff;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+    .icm-btn-primary:hover {
+      background-color: #981420;
+    }
+    .icm-btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .seg-active {
+      background-color: #b41926;
+      color: #ffffff;
+      border-color: #b41926;
+    }
+
+    .topic-active {
+      background-color: #b41926;
+      color: #ffffff;
+      border-color: #b41926;
+    }
+
+    canvas#artCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    .verse-results::-webkit-scrollbar {
+      width: 6px;
+    }
+    .verse-results::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--foreground) 20%, transparent);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Top Studio Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #b41926 0%, #791119 100%);">
+          <span class="text-white font-bold text-sm tracking-wider">IM</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg font-semibold tracking-tight text-[var(--foreground)] leading-tight">Gerador de Artes ICM</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Identidade visual oficial · Bíblia ARC completa offline · PNG em alta resolução</p>
+        </div>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+        <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">Modelos:</span>
+        <button type="button" data-preset="vigilia" class="preset-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Vigília 31/12</button>
+        <button type="button" data-preset="senhoras" class="preset-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Culto de Senhoras</button>
+        <button type="button" data-preset="ceia" class="preset-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Culto de Ceia</button>
+        <button type="button" data-preset="evangelistico" class="preset-btn px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Evangelístico</button>
+      </div>
+    </header>
+
+    <!-- Main Studio Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-[430px_1fr] gap-6 items-start">
+      <!-- Left Controls Panel -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-5">
+        <!-- Formato -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Formato</label>
+            <span id="dimBadge" class="text-xs font-mono text-[var(--muted-foreground)]">1080 × 1350 px</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-format="feed" class="fmt-btn px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer text-center">
+              WhatsApp<br><span class="opacity-75 text-[11px]">4:5 Feed</span>
+            </button>
+            <button type="button" data-format="stories" class="fmt-btn px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer text-center">
+              Status<br><span class="opacity-75 text-[11px]">9:16 Stories</span>
+            </button>
+            <button type="button" data-format="tv" class="fmt-btn px-2.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer text-center">
+              TV / Slide<br><span class="opacity-75 text-[11px]">16:9 Full HD</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tema Oficial -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Tema Oficial</label>
+            <span id="ruleHint" class="text-xs text-[var(--muted-foreground)]">Logo branco · Degradê ICM</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-theme="vermelho" class="theme-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-black/15" style="background: linear-gradient(90deg, #b41926, #791119);"></span>
+              <span>Vermelho</span>
+            </button>
+            <button type="button" data-theme="claro" class="theme-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-black/20" style="background: #f8f7f3;"></span>
+              <span>Claro</span>
+            </button>
+            <button type="button" data-theme="azul" class="theme-btn flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] transition cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/25" style="background: #03223f;"></span>
+              <span>Azul</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grafismo / Elemento (máximo 1 por arte) -->
+        <div class="space-y-2">
+          <label for="grafismoSelect" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Elemento / Grafismo (1 por arte)</label>
+          <select id="grafismoSelect" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]">
+            <option value="bancos">Grafismo Bancos</option>
+            <option value="pulpito">Grafismo Púlpito</option>
+            <option value="banco-madeira">Banco de Madeira (só no tema Claro)</option>
+            <option value="nenhum">Sem grafismo</option>
+          </select>
+        </div>
+
+        <hr class="border-[var(--border)]">
+
+        <!-- Campos de Texto -->
+        <div class="space-y-3">
+          <div>
+            <label for="igrejaInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Igreja Local</label>
+            <input id="igrejaInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Igreja Cristã Maranata Palmeiras">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sobrelinhaInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Sobrelinha</label>
+              <input id="sobrelinhaInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Culto Especial de">
+            </div>
+            <div>
+              <label for="tituloInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Título Principal</label>
+              <input id="tituloInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Vigília">
+            </div>
+          </div>
+
+          <div>
+            <label for="conviteInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Frase de Convite</label>
+            <input id="conviteInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Você e sua família são nossos convidados!">
+          </div>
+
+          <div>
+            <label for="dataInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Data e Horário (formato completo)</label>
+            <input id="dataInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Quinta, dia 31/12, às 22:30h">
+          </div>
+
+          <div>
+            <label for="enderecoInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Endereço</label>
+            <input id="enderecoInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Rua Ophil Ribeiro, 393 - Palmeiras">
+          </div>
+        </div>
+
+        <hr class="border-[var(--border)]">
+
+        <!-- Versículo + Busca Bíblica ARC Completa -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="mostrarVersiculo" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] cursor-pointer select-none">Versículo Bíblico (ARC)</label>
+            <div class="flex items-center gap-2">
+              <span id="bibleStatusBadge" class="text-[11px] text-[var(--muted-foreground)]">Carregando ARC...</span>
+              <input id="mostrarVersiculo" type="checkbox" checked class="w-4 h-4 accent-[#b41926] cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Busca Inteligente Offline na Bíblia ARC -->
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-[var(--foreground)]">Buscar versículo na Bíblia (ARC)</span>
+              <span id="verseAppliedToast" class="text-[11px] font-medium text-emerald-500 opacity-0 transition-opacity">Aplicado!</span>
+            </div>
+
+            <div class="relative">
+              <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="bibleSearchInput" type="text" autocomplete="off" placeholder='Ex.: 1 cor 15 58, sl 121 1-2 ou "não temas"...' class="w-full pl-9 pr-8 py-2 rounded-lg text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[#b41926]">
+              <button id="clearSearchBtn" type="button" title="Limpar busca" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs px-1 cursor-pointer">✕</button>
+            </div>
+
+            <!-- Temas rápidos ICM -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" data-topic="vigilia" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Vigília</button>
+              <button type="button" data-topic="ceia" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Ceia</button>
+              <button type="button" data-topic="oracao" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Oração</button>
+              <button type="button" data-topic="senhoras" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Senhoras</button>
+              <button type="button" data-topic="evangelistico" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Evangelístico</button>
+              <button type="button" data-topic="jovens" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Jovens / CIAs</button>
+              <button type="button" data-topic="esperanca" class="topic-btn px-2.5 py-1 rounded-full text-[11px] font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer whitespace-nowrap">Esperança</button>
+            </div>
+
+            <!-- Lista de Resultados -->
+            <div id="bibleResultsBox" class="hidden space-y-1.5 pt-1">
+              <div id="bibleResultsMeta" class="text-[11px] text-[var(--muted-foreground)] flex items-center justify-between"></div>
+              <div id="bibleResultsList" class="verse-results max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+            </div>
+          </div>
+
+          <div id="versiculoFields" class="space-y-3">
+            <div>
+              <label for="lemaInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Rótulo opcional (ex.: Lema do Ano de 2027)</label>
+              <input id="lemaInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="Lema do Ano de 2027">
+            </div>
+            <div>
+              <label for="versiculoInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Texto do Versículo</label>
+              <textarea id="versiculoInput" rows="3" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]">Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.</textarea>
+            </div>
+            <div>
+              <label for="referenciaInput" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Referência Bíblica</label>
+              <input id="referenciaInput" type="text" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]" value="1 Coríntios 15:58">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Preview Stage -->
+      <section class="lg:sticky lg:top-5 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+          <!-- Stage Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="statusText">Prévia em tempo real · Fontes oficiais carregadas</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="copyTextBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[#b41926] transition cursor-pointer">
+                Copiar texto WhatsApp
+              </button>
+              <button id="downloadBtn" type="button" class="icm-btn-primary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Baixar PNG</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Preview Area -->
+          <div class="stage-checker p-5 sm:p-8 flex items-center justify-center min-h-[420px]">
+            <canvas id="artCanvas" width="1080" height="1350"></canvas>
+          </div>
+
+          <!-- Compliance Reminder Footer -->
+          <div class="px-4 py-2.5 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span>Confira todos os dados e passe pela aprovação visual e eclesiástica antes de postar.</span>
+            <span class="font-mono text-[11px]">Paleta ICM: #b41926 · #03223f · #f8f7f3</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const ASSET_DATA = {
+      imBranco: '../convite-icm/assets/Logos/im-branco.png',
+      imVermelho: '../convite-icm/assets/Logos/im-vermelho.png',
+      bancosBranco: '../convite-icm/assets/Grafismos/bancos-branco.png',
+      bancosCinza: '../convite-icm/assets/Grafismos/bancos-cinza.png',
+      pulpitoBranco: '../convite-icm/assets/Grafismos/pulpito-branco.png',
+      pulpitoCinza: '../convite-icm/assets/Grafismos/pulpito-cinza.png',
+      bancoMadeira: '../convite-icm/assets/Elementos/banco-madeira.jpg'
+    };
+
+    const BIBLE_ARC_GZ_B64 = "";
+
+    const FORMATS = {
+      feed: { w: 1080, h: 1350, label: '1080 × 1350 px', slug: 'whatsapp-feed' },
+      stories: { w: 1080, h: 1920, label: '1080 × 1920 px', slug: 'stories' },
+      tv: { w: 1920, h: 1080, label: '1920 × 1080 px', slug: 'tv-wallpaper' }
+    };
+
+    const THEMES = {
+      vermelho: {
+        ruleHint: 'Logo branco · Degradê oficial',
+        dark: true,
+        bgType: 'gradient',
+        textPrimary: '#ffffff',
+        textMuted: 'rgba(255,255,255,0.90)',
+        textSubtle: 'rgba(255,255,255,0.82)',
+        divider: 'rgba(255,255,255,0.28)',
+        sobreColor: 'rgba(255,255,255,0.95)',
+        titleColor: '#ffffff',
+        seloColor: '#ffffff',
+        citeColor: '#ffffff',
+        logoKey: 'imBranco',
+        bancosKey: 'bancosBranco',
+        pulpitoKey: 'pulpitoBranco'
+      },
+      claro: {
+        ruleHint: 'Logo vermelho · Fundo creme',
+        dark: false,
+        bgType: 'solid',
+        bgColor: '#f8f7f3',
+        textPrimary: '#000000',
+        textMuted: '#252525',
+        textSubtle: '#555555',
+        divider: 'rgba(0,0,0,0.14)',
+        sobreColor: '#b41926',
+        titleColor: '#03223f',
+        seloColor: '#b41926',
+        citeColor: '#b41926',
+        logoKey: 'imVermelho',
+        bancosKey: 'bancosCinza',
+        pulpitoKey: 'pulpitoCinza'
+      },
+      azul: {
+        ruleHint: 'Logo branco · Dourado na data',
+        dark: true,
+        bgType: 'solid',
+        bgColor: '#03223f',
+        textPrimary: '#ffffff',
+        textMuted: 'rgba(255,255,255,0.90)',
+        textSubtle: 'rgba(255,255,255,0.80)',
+        divider: 'rgba(255,255,255,0.24)',
+        sobreColor: 'rgba(255,255,255,0.92)',
+        titleColor: '#ffffff',
+        seloColor: '#e19f41',
+        citeColor: '#e19f41',
+        logoKey: 'imBranco',
+        bancosKey: 'bancosBranco',
+        pulpitoKey: 'pulpitoBranco'
+      }
+    };
+
+    const PRESETS = {
+      vigilia: {
+        format: 'feed',
+        theme: 'vermelho',
+        grafismo: 'bancos',
+        igreja: 'Igreja Cristã Maranata Palmeiras',
+        sobrelinha: 'Culto Especial de',
+        titulo: 'Vigília',
+        convite: 'Você e sua família são nossos convidados!',
+        data: 'Quinta, dia 31/12, às 22:30h',
+        endereco: 'Rua Ophil Ribeiro, 393 - Palmeiras',
+        mostrarVersiculo: true,
+        lema: 'Lema do Ano de 2027',
+        versiculo: 'Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.',
+        referencia: '1 Coríntios 15:58'
+      },
+      senhoras: {
+        format: 'feed',
+        theme: 'claro',
+        grafismo: 'banco-madeira',
+        igreja: 'Igreja Cristã Maranata Palmeiras',
+        sobrelinha: 'Culto Especial das',
+        titulo: 'Senhoras',
+        convite: 'Você e sua família são nossos convidados!',
+        data: 'Quarta, dia 30/07, às 19:30h',
+        endereco: 'Rua Ophil Ribeiro, 393 - Palmeiras',
+        mostrarVersiculo: false,
+        lema: '',
+        versiculo: '',
+        referencia: ''
+      },
+      ceia: {
+        format: 'feed',
+        theme: 'vermelho',
+        grafismo: 'bancos',
+        igreja: 'Igreja Cristã Maranata Palmeiras',
+        sobrelinha: 'Culto Especial de',
+        titulo: 'Ceia',
+        convite: 'Momento de Glorificação ao Senhor',
+        data: 'Domingo, dia 05/01, às 19:30h',
+        endereco: 'Rua Ophil Ribeiro, 393 - Palmeiras',
+        mostrarVersiculo: false,
+        lema: '',
+        versiculo: '',
+        referencia: ''
+      },
+      evangelistico: {
+        format: 'feed',
+        theme: 'azul',
+        grafismo: 'pulpito',
+        igreja: 'Igreja Cristã Maranata Palmeiras',
+        sobrelinha: 'Culto Especial',
+        titulo: 'Evangelístico',
+        convite: 'Você e sua família são nossos convidados!',
+        data: 'Sábado, dia 16/01, às 19:30h',
+        endereco: 'Rua Ophil Ribeiro, 393 - Palmeiras',
+        mostrarVersiculo: true,
+        lema: '',
+        versiculo: 'Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.',
+        referencia: 'Mateus 11:28'
+      }
+    };
+
+    const CURATED_TOPICS = {
+      vigilia: {
+        label: 'Vigília e Volta de Jesus',
+        refs: ['1co 15:58', 'ap 22:20', 'ap 3:11', 'mt 25:13', '1ts 4:16-17', 'mc 13:33', 'lc 12:37', 'is 62:6']
+      },
+      ceia: {
+        label: 'Ceia do Senhor',
+        refs: ['1co 11:26', '1co 11:24', 'lc 22:19', 'jo 6:35', 'jo 6:51', 'ap 3:20']
+      },
+      oracao: {
+        label: 'Oração e Madrugadas',
+        refs: ['jr 33:3', 'sl 63:1', 'sl 5:3', 'mt 18:20', '1ts 5:17', 'fp 4:6', 'sl 122:1', 'tg 5:16']
+      },
+      senhoras: {
+        label: 'Senhoras e Família',
+        refs: ['pv 31:30', 'pv 14:1', 'lc 1:45', 'js 24:15', 'sl 127:1', 'sl 128:1-2']
+      },
+      evangelistico: {
+        label: 'Evangelístico e Salvação',
+        refs: ['mt 11:28', 'jo 3:16', 'jo 14:6', 'ap 3:20', 'atos 16:31', 'is 55:6', '2co 5:17', 'rm 10:9']
+      },
+      jovens: {
+        label: 'Jovens e CIAs',
+        refs: ['ec 12:1', '1tm 4:12', 'sl 119:9', 'pv 22:6', 'mt 19:14', 'sl 119:105']
+      },
+      esperanca: {
+        label: 'Esperança, Fé e Consolo',
+        refs: ['sl 23:1', 'sl 46:1', 'sl 121:1-2', 'is 41:10', 'is 40:31', 'fp 4:13', 'rm 8:28', 'sl 37:5', '1pe 5:7', 'hb 13:8']
+      }
+    };
+
+    const BOOK_ALIASES = {
+      gn: 0, gen: 0, genesis: 0,
+      ex: 1, exo: 1, exodo: 1,
+      lv: 2, lev: 2, levitico: 2,
+      nm: 3, num: 3, numeros: 3,
+      dt: 4, deut: 4, deuteronomio: 4,
+      js: 5, jos: 5, josue: 5,
+      jz: 6, jui: 6, juizes: 6,
+      rt: 7, rut: 7, rute: 7,
+      '1sm': 8, '1sam': 8, '1samuel': 8,
+      '2sm': 9, '2sam': 9, '2samuel': 9,
+      '1rs': 10, '1re': 10, '1reis': 10,
+      '2rs': 11, '2re': 11, '2reis': 11,
+      '1cr': 12, '1cro': 12, '1cronicas': 12,
+      '2cr': 13, '2cro': 13, '2cronicas': 13,
+      ed: 14, esd: 14, esdras: 14,
+      ne: 15, nee: 15, neemias: 15,
+      et: 16, est: 16, ester: 16,
+      job: 17,
+      sl: 18, sal: 18, salmo: 18, salmos: 18,
+      pv: 19, pro: 19, prov: 19, proverbio: 19, proverbios: 19,
+      ec: 20, ecl: 20, eclesiastes: 20,
+      ct: 21, cant: 21, cantares: 21, cantico: 21, canticos: 21,
+      is: 22, isa: 22, isaias: 22,
+      jr: 23, jer: 23, jeremias: 23,
+      lm: 24, lam: 24, lamentacoes: 24,
+      ez: 25, eze: 25, ezequiel: 25,
+      dn: 26, dan: 26, daniel: 26,
+      os: 27, ose: 27, oseias: 27,
+      jl: 28, joe: 28, joel: 28,
+      am: 29, amo: 29, amos: 29,
+      ob: 30, oba: 30, obadias: 30,
+      jn: 31, jon: 31, jonas: 31,
+      mq: 32, miq: 32, miqueias: 32,
+      na: 33, nau: 33, naum: 33,
+      hc: 34, hab: 34, habacuque: 34,
+      sf: 35, sof: 35, sofonias: 35,
+      ag: 36, age: 36, ageu: 36,
+      zc: 37, zac: 37, zacarias: 37,
+      ml: 38, mal: 38, malaquias: 38,
+      mt: 39, mat: 39, mateus: 39,
+      mc: 40, mar: 40, marcos: 40,
+      lc: 41, luc: 41, lucas: 41,
+      jo: 42, joa: 42, joao: 42,
+      at: 43, ato: 43, atos: 43,
+      rm: 44, rom: 44, romanos: 44,
+      '1co': 45, '1cor': 45, '1corintios': 45,
+      '2co': 46, '2cor': 46, '2corintios': 46,
+      gl: 47, gal: 47, galatas: 47,
+      ef: 48, efe: 48, efesios: 48,
+      fp: 49, fl: 49, fil: 49, filipenses: 49,
+      cl: 50, col: 50, colossenses: 50,
+      '1ts': 51, '1tes': 51, '1tessalonicenses': 51,
+      '2ts': 52, '2tes': 52, '2tessalonicenses': 52,
+      '1tm': 53, '1tim': 53, '1timoteo': 53,
+      '2tm': 54, '2tim': 54, '2timoteo': 54,
+      tt: 55, tit: 55, tito: 55,
+      fm: 56, flm: 56, filemom: 56, filemon: 56,
+      hb: 57, heb: 57, hebreus: 57,
+      tg: 58, tia: 58, tiago: 58,
+      '1pe': 59, '1ped': 59, '1pd': 59, '1pedro': 59,
+      '2pe': 60, '2ped': 60, '2pd': 60, '2pedro': 60,
+      '1jo': 61, '1joa': 61, '1joao': 61,
+      '2jo': 62, '2joa': 62, '2joao': 62,
+      '3jo': 63, '3joa': 63, '3joao': 63,
+      jd: 64, jud: 64, judas: 64,
+      ap: 65, apo: 65, apoc: 65, apocalipse: 65
+    };
+
+    const state = { ...PRESETS.vigilia };
+    const loadedImages = {};
+    let bibleBooks = null; // [[abbrev, name, chapters[]], ...]
+    let activeTopic = null;
+
+    const canvas = document.getElementById('artCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const el = {
+      dimBadge: document.getElementById('dimBadge'),
+      ruleHint: document.getElementById('ruleHint'),
+      statusText: document.getElementById('statusText'),
+      bibleStatusBadge: document.getElementById('bibleStatusBadge'),
+      bibleSearchInput: document.getElementById('bibleSearchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      bibleResultsBox: document.getElementById('bibleResultsBox'),
+      bibleResultsMeta: document.getElementById('bibleResultsMeta'),
+      bibleResultsList: document.getElementById('bibleResultsList'),
+      verseAppliedToast: document.getElementById('verseAppliedToast'),
+      grafismoSelect: document.getElementById('grafismoSelect'),
+      igrejaInput: document.getElementById('igrejaInput'),
+      sobrelinhaInput: document.getElementById('sobrelinhaInput'),
+      tituloInput: document.getElementById('tituloInput'),
+      conviteInput: document.getElementById('conviteInput'),
+      dataInput: document.getElementById('dataInput'),
+      enderecoInput: document.getElementById('enderecoInput'),
+      mostrarVersiculo: document.getElementById('mostrarVersiculo'),
+      versiculoFields: document.getElementById('versiculoFields'),
+      lemaInput: document.getElementById('lemaInput'),
+      versiculoInput: document.getElementById('versiculoInput'),
+      referenciaInput: document.getElementById('referenciaInput'),
+      downloadBtn: document.getElementById('downloadBtn'),
+      copyTextBtn: document.getElementById('copyTextBtn')
+    };
+
+    function normStr(s) {
+      return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    async function gunzipBytes(uint8) {
+      const ds = new DecompressionStream('gzip');
+      const stream = new Blob([uint8]).stream().pipeThrough(ds);
+      const text = await new Response(stream).text();
+      return JSON.parse(text);
+    }
+
+    async function loadBibleData() {
+      try {
+        if (typeof BIBLE_ARC_GZ_B64 === 'string' && BIBLE_ARC_GZ_B64.length > 0) {
+          const bin = atob(BIBLE_ARC_GZ_B64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          bibleBooks = await gunzipBytes(bytes);
+        } else {
+          const res = await fetch('./biblia-arc.json.gz');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const buf = new Uint8Array(await res.arrayBuffer());
+          bibleBooks = await gunzipBytes(buf);
+        }
+        el.bibleStatusBadge.textContent = 'ARC · 66 livros prontos';
+      } catch (err) {
+        el.bibleStatusBadge.textContent = 'ARC indisponível';
+        console.warn('Falha ao carregar Bíblia ARC:', err);
+      }
+    }
+
+    function resolveBookIndex(rawToken, chapterNum) {
+      const trimmed = rawToken.trim();
+      const lowerOriginal = trimmed.toLowerCase();
+      // Preserve explicit accented "jó"
+      if (lowerOriginal === 'jó') return 17;
+
+      // Handle Roman numerals at start (I, II, III)
+      let normalized = normStr(trimmed)
+        .replace(/^iii\s+/, '3')
+        .replace(/^ii\s+/, '2')
+        .replace(/^i\s+/, '1')
+        .replace(/\s+/g, '')
+        .replace(/[^a-z0-9]/g, '');
+
+      if (normalized === 'jo' && chapterNum && chapterNum > 21 && chapterNum <= 42) {
+        return 17; // Jó has 42 chapters, João has 21
+      }
+      if (normalized in BOOK_ALIASES) return BOOK_ALIASES[normalized];
+
+      // Prefix match against book names
+      if (bibleBooks && normalized.length >= 2) {
+        for (let i = 0; i < bibleBooks.length; i++) {
+          const bName = normStr(bibleBooks[i][1]).replace(/\s+/g, '');
+          if (bName.startsWith(normalized)) return i;
+        }
+      }
+      return -1;
+    }
+
+    function parseReference(query) {
+      const q = query.trim();
+      // Matches: "1 cor 15 58", "1co 15:58", "sl 121 1-2", "ap 22.20", "sl 23"
+      const m = q.match(/^([1-3iI]{0,3}\s*[a-zA-ZÀ-ÿ]+(?:\s+[a-zA-ZÀ-ÿ]+)?)\s+(\d+)(?:[\s:.,]+(\d+)(?:\s*[-a–]\s*(\d+))?)?$/);
+      if (!m) return null;
+      const chap = parseInt(m[2], 10);
+      const bookIdx = resolveBookIndex(m[1], chap);
+      if (bookIdx < 0) return null;
+      const vStart = m[3] ? parseInt(m[3], 10) : null;
+      const vEnd = m[4] ? parseInt(m[4], 10) : vStart;
+      return { bookIdx, chap, vStart, vEnd };
+    }
+
+    function lookupRefString(refStr) {
+      if (!bibleBooks) return null;
+      const parsed = parseReference(refStr);
+      if (!parsed) return null;
+      const book = bibleBooks[parsed.bookIdx];
+      const chapter = book[2][parsed.chap - 1];
+      if (!chapter) return null;
+
+      if (parsed.vStart === null) {
+        return chapter.slice(0, 12).map((text, idx) => ({
+          ref: `${book[1]} ${parsed.chap}:${idx + 1}`,
+          text
+        }));
+      }
+
+      const start = Math.max(1, parsed.vStart);
+      const end = Math.min(chapter.length, Math.max(start, parsed.vEnd || start));
+      if (start > chapter.length) return null;
+
+      const joined = chapter.slice(start - 1, end).join(' ');
+      const refLabel = start === end
+        ? `${book[1]} ${parsed.chap}:${start}`
+        : `${book[1]} ${parsed.chap}:${start}-${end}`;
+      return [{ ref: refLabel, text: joined }];
+    }
+
+    function searchBible(query) {
+      if (!bibleBooks) return { label: 'Aguarde o carregamento da Bíblia ARC...', items: [] };
+      const q = query.trim();
+      if (!q) return { label: '', items: [] };
+
+      // 1. Try exact or chapter reference lookup first
+      const refItems = lookupRefString(q);
+      if (refItems && refItems.length > 0) {
+        const label = refItems.length === 1
+          ? `Referência encontrada (ARC)`
+          : `${refItems.length} primeiros versículos do capítulo (ARC)`;
+        return { label, items: refItems };
+      }
+
+      // 2. Full-text search across all 31,105 verses (exact phrase first, then whole-word AND)
+      const normPhrase = normStr(q).replace(/\s+/g, ' ').trim();
+      const tokens = normPhrase.split(' ').filter(t => t.length >= 2);
+      if (tokens.length === 0) return { label: 'Digite pelo menos 2 letras ou uma referência (ex.: 1 cor 15 58)', items: [] };
+
+      const wordRegexes = tokens.map(t => new RegExp(`(?:^|[^a-z0-9])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`));
+      const phraseMatches = [];
+      const wordMatches = [];
+      const MAX_RESULTS = 20;
+
+      for (let b = 0; b < bibleBooks.length; b++) {
+        const book = bibleBooks[b];
+        const chapters = book[2];
+        for (let c = 0; c < chapters.length; c++) {
+          const verses = chapters[c];
+          for (let v = 0; v < verses.length; v++) {
+            const text = verses[v];
+            const low = normStr(text);
+            if (low.includes(normPhrase)) {
+              if (phraseMatches.length < MAX_RESULTS) {
+                phraseMatches.push({ ref: `${book[1]} ${c + 1}:${v + 1}`, text });
+              }
+            } else if (wordMatches.length < MAX_RESULTS) {
+              let ok = true;
+              for (let t = 0; t < wordRegexes.length; t++) {
+                if (!wordRegexes[t].test(low)) { ok = false; break; }
+              }
+              if (ok) {
+                wordMatches.push({ ref: `${book[1]} ${c + 1}:${v + 1}`, text });
+              }
+            }
+          }
+        }
+      }
+
+      const matches = [...phraseMatches, ...wordMatches].slice(0, MAX_RESULTS);
+
+      const label = matches.length === 0
+        ? 'Nenhum versículo encontrado na ARC para essa busca.'
+        : matches.length >= MAX_RESULTS
+          ? `Mostrando os primeiros ${MAX_RESULTS} resultados na ARC`
+          : `${matches.length} resultado${matches.length > 1 ? 's' : ''} na ARC`;
+      return { label, items: matches };
+    }
+
+    function renderBibleResults(metaText, items) {
+      if (!metaText && items.length === 0) {
+        el.bibleResultsBox.classList.add('hidden');
+        return;
+      }
+      el.bibleResultsBox.classList.remove('hidden');
+      el.bibleResultsMeta.textContent = metaText;
+      el.bibleResultsList.innerHTML = '';
+
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[#b41926] transition cursor-pointer block space-y-1';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#b41926]"></span>
+            <span class="text-[10px] font-medium text-[var(--muted-foreground)]">Usar na arte →</span>
+          </div>
+          <p class="text-xs text-[var(--foreground)] leading-relaxed line-clamp-3"></p>
+        `;
+        btn.querySelector('span').textContent = item.ref;
+        btn.querySelector('p').textContent = `“${item.text}”`;
+        btn.addEventListener('click', () => {
+          state.mostrarVersiculo = true;
+          state.versiculo = item.text;
+          state.referencia = item.ref;
+          el.mostrarVersiculo.checked = true;
+          el.versiculoFields.style.display = 'block';
+          el.versiculoInput.value = item.text;
+          el.referenciaInput.value = item.ref;
+          render();
+          el.verseAppliedToast.style.opacity = '1';
+          setTimeout(() => { el.verseAppliedToast.style.opacity = '0'; }, 1600);
+        });
+        el.bibleResultsList.appendChild(btn);
+      });
+    }
+
+    function showTopic(topicKey) {
+      if (!bibleBooks) return;
+      const topic = CURATED_TOPICS[topicKey];
+      if (!topic) return;
+      activeTopic = topicKey;
+      document.querySelectorAll('.topic-btn').forEach(b => {
+        b.classList.toggle('topic-active', b.dataset.topic === topicKey);
+      });
+      const items = [];
+      topic.refs.forEach(r => {
+        const found = lookupRefString(r);
+        if (found && found[0]) items.push(found[0]);
+      });
+      renderBibleResults(`Sugestões ARC · ${topic.label}`, items);
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function preloadAssets() {
+      const entries = Object.entries(ASSET_DATA);
+      await Promise.all(entries.map(async ([k, src]) => {
+        loadedImages[k] = await loadImage(src);
+      }));
+      if (document.fonts && document.fonts.load) {
+        await Promise.allSettled([
+          document.fonts.load('400 188px "League Gothic"'),
+          document.fonts.load('400 40px "Montserrat"'),
+          document.fonts.load('italic 400 40px "Montserrat"'),
+          document.fonts.load('600 40px "Montserrat"'),
+          document.fonts.load('700 40px "Montserrat"'),
+          document.fonts.load('italic 400 40px "Lora"')
+        ]);
+        await document.fonts.ready;
+      }
+    }
+
+    function syncUI() {
+      document.querySelectorAll('.fmt-btn').forEach(btn => {
+        btn.classList.toggle('seg-active', btn.dataset.format === state.format);
+      });
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('seg-active', btn.dataset.theme === state.theme);
+      });
+
+      const madeiraOpt = el.grafismoSelect.querySelector('option[value="banco-madeira"]');
+      if (state.theme !== 'claro') {
+        madeiraOpt.disabled = true;
+        if (state.grafismo === 'banco-madeira') {
+          state.grafismo = state.format === 'tv' ? 'pulpito' : 'bancos';
+        }
+      } else {
+        madeiraOpt.disabled = false;
+      }
+
+      el.grafismoSelect.value = state.grafismo;
+      el.dimBadge.textContent = FORMATS[state.format].label;
+      el.ruleHint.textContent = THEMES[state.theme].ruleHint;
+
+      el.igrejaInput.value = state.igreja;
+      el.sobrelinhaInput.value = state.sobrelinha;
+      el.tituloInput.value = state.titulo;
+      el.conviteInput.value = state.convite;
+      el.dataInput.value = state.data;
+      el.enderecoInput.value = state.endereco;
+      el.mostrarVersiculo.checked = state.mostrarVersiculo;
+      el.versiculoFields.style.display = state.mostrarVersiculo ? 'block' : 'none';
+      el.lemaInput.value = state.lema;
+      el.versiculoInput.value = state.versiculo;
+      el.referenciaInput.value = state.referencia;
+    }
+
+    function drawSpacedMeasure(text, spacing) {
+      const chars = Array.from(text);
+      return chars.reduce((acc, c) => acc + ctx.measureText(c).width, 0) + spacing * Math.max(0, chars.length - 1);
+    }
+
+    function drawSpacedText(text, x, y, spacing, align = 'center') {
+      const chars = Array.from(text);
+      const widths = chars.map(c => ctx.measureText(c).width);
+      const total = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+      let cursor = x;
+      if (align === 'center') cursor = x - total / 2;
+      else if (align === 'right') cursor = x - total;
+
+      const prevAlign = ctx.textAlign;
+      ctx.textAlign = 'left';
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], cursor, y);
+        cursor += widths[i] + spacing;
+      }
+      ctx.textAlign = prevAlign;
+      return total;
+    }
+
+    function wrapLines(text, maxWidth) {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawSeloData(text, centerX, centerY, color, fontSize = 40, align = 'center') {
+      ctx.save();
+      ctx.font = `700 ${fontSize}px "Montserrat", Arial, sans-serif`;
+      const textW = ctx.measureText(text).width;
+      const padX = 38;
+      const boxW = textW + padX * 2;
+      const boxH = Math.round(fontSize * 2.15);
+      const left = align === 'left' ? centerX : centerX - boxW / 2;
+      const top = centerY - boxH / 2;
+      const right = left + boxW;
+      const bottom = top + boxH;
+      const armW = Math.min(150, boxW * 0.34);
+      const armH = Math.min(78, boxH * 0.85);
+      const r = Math.min(46, armH * 0.58);
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(right - armW, top);
+      ctx.lineTo(right - r, top);
+      ctx.arcTo(right, top, right, top + r, r);
+      ctx.lineTo(right, top + armH);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(left + armW, bottom);
+      ctx.lineTo(left + r, bottom);
+      ctx.arcTo(left, bottom, left, bottom - r, r);
+      ctx.lineTo(left, bottom - armH);
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, left + boxW / 2, centerY + 1);
+      ctx.restore();
+      return { width: boxW, height: boxH };
+    }
+
+    function drawPinIcon(x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      const s = size / 24;
+      ctx.scale(s, s);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.1;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(0, 9);
+      ctx.bezierCurveTo(-5, 4.5, -7, 0.5, -7, -2.5);
+      ctx.arc(0, -2.5, 7, Math.PI, 0, false);
+      ctx.bezierCurveTo(7, 0.5, 5, 4.5, 0, 9);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, -2.5, 2.3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBackground(w, h, theme) {
+      if (theme.bgType === 'gradient') {
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#b41926');
+        grad.addColorStop(0.5, '#a61723');
+        grad.addColorStop(1, '#791119');
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = theme.bgColor;
+      }
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function drawBancoMadeira(w, y, bandH) {
+      const img = loadedImages.bancoMadeira;
+      if (!img) return;
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = bandH;
+      const octx = off.getContext('2d');
+
+      const scale = Math.max(w / img.width, bandH / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      octx.drawImage(img, (w - dw) / 2, (bandH - dh) / 2, dw, dh);
+
+      octx.globalCompositeOperation = 'destination-in';
+      const mask = octx.createLinearGradient(0, 0, 0, bandH);
+      mask.addColorStop(0, 'rgba(0,0,0,0)');
+      mask.addColorStop(0.12, 'rgba(0,0,0,1)');
+      mask.addColorStop(0.76, 'rgba(0,0,0,1)');
+      mask.addColorStop(0.98, 'rgba(0,0,0,0)');
+      octx.fillStyle = mask;
+      octx.fillRect(0, 0, w, bandH);
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(off, 0, y);
+      ctx.restore();
+    }
+
+    function fitTitleFontSize(text, maxWidth, baseSize, minSize = 96) {
+      let size = baseSize;
+      while (size > minSize) {
+        ctx.font = `400 ${size}px "League Gothic", "Arial Narrow", sans-serif`;
+        if (ctx.measureText(text).width <= maxWidth) break;
+        size -= 4;
+      }
+      return size;
+    }
+
+    function renderVertical(w, h, theme) {
+      const isStories = state.format === 'stories';
+      const marginX = 97;
+      const cx = w / 2;
+      const hasVerse = state.mostrarVersiculo && state.versiculo.trim().length > 0;
+
+      if (state.grafismo === 'bancos') {
+        const gImg = loadedImages[theme.bancosKey];
+        if (gImg) {
+          const gh = Math.round((w / gImg.width) * gImg.height);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.28 : 0.45;
+          ctx.drawImage(gImg, 0, isStories ? 54 : 28, w, gh);
+          ctx.restore();
+        }
+      } else if (state.grafismo === 'pulpito') {
+        const gImg = loadedImages[theme.pulpitoKey];
+        if (gImg) {
+          const gw = 620;
+          const gh = Math.round((gw / gImg.width) * gImg.height);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.10 : 0.16;
+          ctx.drawImage(gImg, w - gw + 120, h - gh - 150, gw, gh);
+          ctx.restore();
+        }
+      } else if (state.grafismo === 'banco-madeira' && !theme.dark) {
+        const bandH = isStories ? 300 : 250;
+        const bandY = h - bandH - (isStories ? 185 : 130);
+        drawBancoMadeira(w, bandY, bandH);
+      }
+
+      const topY = isStories ? 148 : 96;
+      const logoImg = loadedImages[theme.logoKey];
+      let afterLogoY = topY + 68;
+      if (logoImg) {
+        const lw = 205;
+        const lh = Math.round((lw / logoImg.width) * logoImg.height);
+        ctx.drawImage(logoImg, cx - lw / 2, topY, lw, lh);
+        afterLogoY = topY + lh + 26;
+      }
+      ctx.fillStyle = theme.dark ? '#ffffff' : '#b41926';
+      ctx.font = '700 22px "Montserrat", Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      drawSpacedText(state.igreja.toUpperCase(), cx, afterLogoY, 5.5, 'center');
+
+      const footerLineY = h - (isStories ? 190 : 148);
+
+      const availTop = afterLogoY + (isStories ? 56 : 36);
+      const availBottom = (state.grafismo === 'banco-madeira' && !theme.dark && !hasVerse)
+        ? h - (isStories ? 470 : 375)
+        : footerLineY - 26;
+
+      const titleText = (state.titulo || '').toUpperCase();
+      const titleSize = fitTitleFontSize(titleText, w - marginX * 2, isStories ? 210 : 188, 100);
+      const sobreText = (state.sobrelinha || '').toUpperCase();
+
+      let verseLines = [];
+      let verseFontSize = isStories ? 35 : 32;
+      if (hasVerse && state.versiculo.trim().length > 180) {
+        verseFontSize = isStories ? 30 : 27;
+      }
+      const verseLineH = Math.round(verseFontSize * 1.48);
+      if (hasVerse) {
+        ctx.font = `italic 400 ${verseFontSize}px "Lora", Georgia, serif`;
+        verseLines = wrapLines(`“${state.versiculo.trim()}”`, w - marginX * 2 - 40);
+      }
+
+      const hSobre = sobreText ? 48 : 0;
+      const hTitle = titleSize * 0.88;
+      const hConvite = state.convite.trim() ? 66 : 0;
+      const hSelo = state.data.trim() ? 132 : 0;
+      const hVerseBlock = hasVerse
+        ? 44 + (state.lema.trim() ? 42 : 0) + verseLines.length * verseLineH + (state.referencia.trim() ? 48 : 0)
+        : 0;
+      const totalCenterH = hSobre + 26 + hTitle + hConvite + hSelo + hVerseBlock;
+
+      let y = Math.max(availTop, availTop + (availBottom - availTop - totalCenterH) / 2);
+
+      if (sobreText) {
+        ctx.fillStyle = theme.sobreColor;
+        ctx.font = `italic 400 ${isStories ? 46 : 42}px "Montserrat", Arial, sans-serif`;
+        ctx.textBaseline = 'top';
+        drawSpacedText(sobreText, cx, y, 4.2, 'center');
+        y += hSobre + 26;
+      }
+
+      if (titleText) {
+        ctx.fillStyle = theme.titleColor;
+        ctx.font = `400 ${titleSize}px "League Gothic", "Arial Narrow", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(titleText, cx, y);
+        y += hTitle + 24;
+      }
+
+      if (state.convite.trim()) {
+        ctx.fillStyle = theme.textMuted;
+        ctx.font = `400 ${isStories ? 35 : 32}px "Montserrat", Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(state.convite.trim(), cx, y);
+        y += hConvite;
+      }
+
+      if (state.data.trim()) {
+        const seloY = y + 52;
+        drawSeloData(state.data.trim(), cx, seloY, theme.seloColor, isStories ? 42 : 40, 'center');
+        y = seloY + 76;
+      }
+
+      if (hasVerse) {
+        ctx.strokeStyle = theme.divider;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(marginX + 20, y + 6);
+        ctx.lineTo(w - marginX - 20, y + 6);
+        ctx.stroke();
+        y += 42;
+
+        if (state.lema.trim()) {
+          ctx.fillStyle = theme.textSubtle;
+          ctx.font = '700 22px "Montserrat", Arial, sans-serif';
+          ctx.textBaseline = 'top';
+          drawSpacedText(state.lema.trim().toUpperCase(), cx, y, 5.4, 'center');
+          y += 42;
+        }
+
+        ctx.fillStyle = theme.textPrimary;
+        ctx.font = `italic 400 ${verseFontSize}px "Lora", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (const line of verseLines) {
+          ctx.fillText(line, cx, y);
+          y += verseLineH;
+        }
+
+        if (state.referencia.trim()) {
+          y += 14;
+          ctx.fillStyle = theme.citeColor;
+          ctx.font = '700 27px "Montserrat", Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(state.referencia.trim(), cx, y);
+        }
+      }
+
+      ctx.strokeStyle = theme.divider;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(marginX, footerLineY);
+      ctx.lineTo(w - marginX, footerLineY);
+      ctx.stroke();
+
+      const addrY = footerLineY + 44;
+      if (state.endereco.trim()) {
+        ctx.font = '600 30px "Montserrat", Arial, sans-serif';
+        const addrW = ctx.measureText(state.endereco.trim()).width;
+        const pinGap = 14;
+        const pinW = 28;
+        const startX = cx - (addrW + pinGap + pinW) / 2;
+        drawPinIcon(startX + pinW / 2, addrY, 26, theme.textPrimary);
+        ctx.fillStyle = theme.textPrimary;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.endereco.trim(), startX + pinW + pinGap, addrY + 1);
+      }
+
+      ctx.fillStyle = theme.textSubtle;
+      ctx.font = '600 20px "Montserrat", Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      drawSpacedText('O SENHOR JESUS VEM!', cx, addrY + 46, 4.8, 'center');
+    }
+
+    function renderTV(w, h, theme) {
+      const marginX = 108;
+      const hasVerse = state.mostrarVersiculo && state.versiculo.trim().length > 0;
+
+      if (state.grafismo === 'pulpito') {
+        const gImg = loadedImages[theme.pulpitoKey];
+        if (gImg) {
+          const gw = 760;
+          const gh = Math.round((gw / gImg.width) * gImg.height);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.08 : 0.14;
+          ctx.drawImage(gImg, w - gw + 80, 52, gw, gh);
+          ctx.restore();
+        }
+      } else if (state.grafismo === 'bancos') {
+        const gImg = loadedImages[theme.bancosKey];
+        if (gImg) {
+          const gh = Math.round((w / gImg.width) * gImg.height);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.20 : 0.35;
+          ctx.drawImage(gImg, 0, 22, w, gh);
+          ctx.restore();
+        }
+      } else if (state.grafismo === 'banco-madeira' && !theme.dark) {
+        drawBancoMadeira(w, h - 250, 210);
+      }
+
+      const topY = 78;
+      const logoImg = loadedImages[theme.logoKey];
+      let sigX = marginX;
+      if (logoImg) {
+        const lw = 165;
+        const lh = Math.round((lw / logoImg.width) * logoImg.height);
+        ctx.drawImage(logoImg, sigX, topY, lw, lh);
+        sigX += lw + 24;
+
+        ctx.fillStyle = theme.divider;
+        ctx.fillRect(sigX, topY + 6, 2, lh - 12);
+        sigX += 26;
+
+        ctx.fillStyle = theme.dark ? '#ffffff' : '#b41926';
+        ctx.font = '700 22px "Montserrat", Arial, sans-serif';
+        ctx.textBaseline = 'middle';
+        drawSpacedText(state.igreja.toUpperCase(), sigX, topY + lh / 2, 5.2, 'left');
+      }
+
+      const centerMidY = 530;
+      const leftColW = hasVerse ? 820 : w - marginX * 2;
+      const titleText = (state.titulo || '').toUpperCase();
+      const titleSize = fitTitleFontSize(titleText, leftColW, 208, 110);
+      const sobreText = (state.sobrelinha || '').toUpperCase();
+
+      const blockH = (sobreText ? 48 + 26 : 0) + titleSize * 0.88 + (state.convite.trim() ? 66 : 0) + (state.data.trim() ? 124 : 0);
+      let ly = centerMidY - blockH / 2;
+
+      if (sobreText) {
+        ctx.fillStyle = theme.sobreColor;
+        ctx.font = 'italic 400 44px "Montserrat", Arial, sans-serif';
+        ctx.textBaseline = 'top';
+        drawSpacedText(sobreText, marginX, ly, 4.2, 'left');
+        ly += 74;
+      }
+
+      if (titleText) {
+        ctx.fillStyle = theme.titleColor;
+        ctx.font = `400 ${titleSize}px "League Gothic", "Arial Narrow", sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(titleText, marginX, ly);
+        ly += titleSize * 0.88 + 26;
+      }
+
+      if (state.convite.trim()) {
+        ctx.fillStyle = theme.textMuted;
+        ctx.font = '400 34px "Montserrat", Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(state.convite.trim(), marginX, ly);
+        ly += 66;
+      }
+
+      if (state.data.trim()) {
+        drawSeloData(state.data.trim(), marginX, ly + 46, theme.seloColor, 40, 'left');
+      }
+
+      if (hasVerse) {
+        const divX = 1040;
+        const rx = divX + 72;
+        const maxRW = w - rx - marginX;
+
+        ctx.strokeStyle = theme.divider;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(divX, 290);
+        ctx.lineTo(divX, 770);
+        ctx.stroke();
+
+        const tvVerseSize = state.versiculo.trim().length > 180 ? 34 : 40;
+        const lineH = Math.round(tvVerseSize * 1.48);
+        ctx.font = `italic 400 ${tvVerseSize}px "Lora", Georgia, serif`;
+        const vLines = wrapLines(`“${state.versiculo.trim()}”`, maxRW);
+        const rBlockH = (state.lema.trim() ? 78 : 0) + vLines.length * lineH + (state.referencia.trim() ? 58 : 0);
+        let ry = centerMidY - rBlockH / 2;
+
+        if (state.lema.trim()) {
+          const lemaUpper = state.lema.trim().toUpperCase();
+          ctx.font = '700 22px "Montserrat", Arial, sans-serif';
+          const tw = drawSpacedMeasure(lemaUpper, 4.8);
+          const pillW = tw + 48;
+          const pillH = 48;
+
+          ctx.strokeStyle = theme.dark ? 'rgba(255,255,255,0.72)' : '#b41926';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, pillW, pillH, 999);
+          ctx.stroke();
+
+          ctx.fillStyle = theme.dark ? '#ffffff' : '#b41926';
+          ctx.textBaseline = 'middle';
+          drawSpacedText(lemaUpper, rx + 24, ry + pillH / 2 + 1, 4.8, 'left');
+          ry += 82;
+        }
+
+        ctx.fillStyle = theme.textPrimary;
+        ctx.font = `italic 400 ${tvVerseSize}px "Lora", Georgia, serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        for (const line of vLines) {
+          ctx.fillText(line, rx, ry);
+          ry += lineH;
+        }
+
+        if (state.referencia.trim()) {
+          ry += 22;
+          ctx.fillStyle = theme.citeColor;
+          ctx.font = '700 30px "Montserrat", Arial, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText(state.referencia.trim(), rx, ry);
+        }
+      }
+
+      const footerY = h - 134;
+      ctx.strokeStyle = theme.divider;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(marginX, footerY);
+      ctx.lineTo(w - marginX, footerY);
+      ctx.stroke();
+
+      const footTextY = footerY + 48;
+      if (state.endereco.trim()) {
+        drawPinIcon(marginX + 14, footTextY, 26, theme.textPrimary);
+        ctx.fillStyle = theme.textPrimary;
+        ctx.font = '600 28px "Montserrat", Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.endereco.trim(), marginX + 42, footTextY + 1);
+      }
+
+      ctx.fillStyle = theme.textSubtle;
+      ctx.font = '600 24px "Montserrat", Arial, sans-serif';
+      ctx.textBaseline = 'middle';
+      drawSpacedText('O SENHOR JESUS VEM!', w - marginX, footTextY + 1, 5.2, 'right');
+    }
+
+    function render() {
+      const fmt = FORMATS[state.format];
+      const theme = THEMES[state.theme];
+      if (canvas.width !== fmt.w || canvas.height !== fmt.h) {
+        canvas.width = fmt.w;
+        canvas.height = fmt.h;
+      }
+
+      ctx.clearRect(0, 0, fmt.w, fmt.h);
+      drawBackground(fmt.w, fmt.h, theme);
+
+      if (state.format === 'tv') {
+        renderTV(fmt.w, fmt.h, theme);
+      } else {
+        renderVertical(fmt.w, fmt.h, theme);
+      }
+    }
+
+    function slugify(str) {
+      return (str || 'arte')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'arte';
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const preset = PRESETS[btn.dataset.preset];
+          Object.assign(state, preset);
+          syncUI();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.fmt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.format;
+          if (state.format === 'tv' && state.grafismo === 'bancos') {
+            state.grafismo = 'pulpito';
+          }
+          syncUI();
+          render();
+        });
+      });
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.theme;
+          if (state.theme === 'claro' && state.format !== 'tv') {
+            state.grafismo = 'banco-madeira';
+          } else if (state.theme !== 'claro' && state.grafismo === 'banco-madeira') {
+            state.grafismo = state.format === 'tv' ? 'pulpito' : 'bancos';
+          }
+          syncUI();
+          render();
+        });
+      });
+
+      el.grafismoSelect.addEventListener('change', (e) => {
+        state.grafismo = e.target.value;
+        render();
+      });
+
+      const fieldMap = [
+        ['igrejaInput', 'igreja'],
+        ['sobrelinhaInput', 'sobrelinha'],
+        ['tituloInput', 'titulo'],
+        ['conviteInput', 'convite'],
+        ['dataInput', 'data'],
+        ['enderecoInput', 'endereco'],
+        ['lemaInput', 'lema'],
+        ['versiculoInput', 'versiculo'],
+        ['referenciaInput', 'referencia']
+      ];
+
+      fieldMap.forEach(([id, key]) => {
+        el[id].addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          render();
+        });
+      });
+
+      el.mostrarVersiculo.addEventListener('change', (e) => {
+        state.mostrarVersiculo = e.target.checked;
+        el.versiculoFields.style.display = state.mostrarVersiculo ? 'block' : 'none';
+        render();
+      });
+
+      // Bible search events
+      let searchTimer = null;
+      el.bibleSearchInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        el.clearSearchBtn.classList.toggle('hidden', val.length === 0);
+        activeTopic = null;
+        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('topic-active'));
+        clearTimeout(searchTimer);
+        if (!val.trim()) {
+          renderBibleResults('', []);
+          return;
+        }
+        searchTimer = setTimeout(() => {
+          const { label, items } = searchBible(val);
+          renderBibleResults(label, items);
+        }, 90);
+      });
+
+      el.clearSearchBtn.addEventListener('click', () => {
+        el.bibleSearchInput.value = '';
+        el.clearSearchBtn.classList.add('hidden');
+        activeTopic = null;
+        document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('topic-active'));
+        renderBibleResults('', []);
+        el.bibleSearchInput.focus();
+      });
+
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.topic;
+          if (activeTopic === key) {
+            activeTopic = null;
+            btn.classList.remove('topic-active');
+            renderBibleResults('', []);
+          } else {
+            el.bibleSearchInput.value = '';
+            el.clearSearchBtn.classList.add('hidden');
+            showTopic(key);
+          }
+        });
+      });
+
+      el.downloadBtn.addEventListener('click', () => {
+        const fmt = FORMATS[state.format];
+        const filename = `icm-${slugify(state.titulo)}-${fmt.slug}-${fmt.w}x${fmt.h}.png`;
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      el.copyTextBtn.addEventListener('click', async () => {
+        const lines = [
+          `*${(state.sobrelinha ? state.sobrelinha + ' ' : '') + state.titulo}*`,
+          state.convite,
+          '',
+          `📅 ${state.data}`,
+          `📍 ${state.igreja} — ${state.endereco}`
+        ];
+        if (state.mostrarVersiculo && state.versiculo.trim()) {
+          lines.push('');
+          if (state.lema.trim()) lines.push(`*${state.lema.trim()}*`);
+          lines.push(`_"${state.versiculo.trim()}"_`);
+          if (state.referencia.trim()) lines.push(`*${state.referencia.trim()}*`);
+        }
+        lines.push('', '_O Senhor Jesus Vem!_');
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          const prev = el.copyTextBtn.textContent;
+          el.copyTextBtn.textContent = 'Copiado!';
+          setTimeout(() => { el.copyTextBtn.textContent = prev; }, 1800);
+        } catch {
+          el.statusText.textContent = 'Texto pronto (copie manualmente se bloqueado pelo navegador)';
+        }
+      });
+    }
+
+    (async () => {
+      syncUI();
+      bindEvents();
+      await Promise.all([preloadAssets(), loadBibleData()]);
+      render();
+    })();
+  </script>
+</body>
+</html>
