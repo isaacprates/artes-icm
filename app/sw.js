@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artes-icm-pwa-v1';
+const CACHE_NAME = 'artes-icm-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,8 @@ const CORE_ASSETS = [
   '../convite-icm/assets/Grafismos/bancos-cinza.png',
   '../convite-icm/assets/Grafismos/pulpito-branco.png',
   '../convite-icm/assets/Grafismos/pulpito-cinza.png',
+  '../convite-icm/assets/Grafismos/janela-branco.png',
+  '../convite-icm/assets/Grafismos/janela-cinza.png',
   '../convite-icm/assets/Elementos/banco-madeira.jpg'
 ];
 

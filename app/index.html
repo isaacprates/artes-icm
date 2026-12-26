@@ -161,6 +161,7 @@
           <select id="grafismoSelect" class="w-full px-3 py-2 rounded-lg text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#b41926]">
             <option value="bancos">Grafismo Bancos</option>
             <option value="pulpito">Grafismo Púlpito</option>
+            <option value="janela">Grafismo Janela</option>
             <option value="banco-madeira">Banco de Madeira (só no tema Claro)</option>
             <option value="nenhum">Sem grafismo</option>
           </select>
@@ -305,6 +306,8 @@
       bancosCinza: '../convite-icm/assets/Grafismos/bancos-cinza.png',
       pulpitoBranco: '../convite-icm/assets/Grafismos/pulpito-branco.png',
       pulpitoCinza: '../convite-icm/assets/Grafismos/pulpito-cinza.png',
+      janelaBranco: '../convite-icm/assets/Grafismos/janela-branco.png',
+      janelaCinza: '../convite-icm/assets/Grafismos/janela-cinza.png',
       bancoMadeira: '../convite-icm/assets/Elementos/banco-madeira.jpg'
     };
 
@@ -332,7 +335,8 @@
         citeColor: '#ffffff',
         logoKey: 'imBranco',
         bancosKey: 'bancosBranco',
-        pulpitoKey: 'pulpitoBranco'
+        pulpitoKey: 'pulpitoBranco',
+        janelaKey: 'janelaBranco'
       },
       claro: {
         ruleHint: 'Logo vermelho · Fundo creme',
@@ -349,7 +353,8 @@
         citeColor: '#b41926',
         logoKey: 'imVermelho',
         bancosKey: 'bancosCinza',
-        pulpitoKey: 'pulpitoCinza'
+        pulpitoKey: 'pulpitoCinza',
+        janelaKey: 'janelaCinza'
       },
       azul: {
         ruleHint: 'Logo branco · Dourado na data',
@@ -366,7 +371,8 @@
         citeColor: '#e19f41',
         logoKey: 'imBranco',
         bancosKey: 'bancosBranco',
-        pulpitoKey: 'pulpitoBranco'
+        pulpitoKey: 'pulpitoBranco',
+        janelaKey: 'janelaBranco'
       }
     };
 
@@ -1235,6 +1241,16 @@
           ctx.drawImage(gImg, w - gw + 120, h - gh - 150, gw, gh);
           ctx.restore();
         }
+      } else if (state.grafismo === 'janela') {
+        const gImg = loadedImages[theme.janelaKey];
+        if (gImg) {
+          const gh = Math.round(h * 0.72);
+          const gw = Math.round((gh / gImg.height) * gImg.width);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.08 : 0.16;
+          ctx.drawImage(gImg, w - gw + Math.round(gw * 0.28), Math.round((h - gh) / 2), gw, gh);
+          ctx.restore();
+        }
       } else if (state.grafismo === 'banco-madeira' && !theme.dark) {
         const bandH = isStories ? 300 : 250;
         const bandY = h - bandH - (isStories ? 185 : 130);
@@ -1404,6 +1420,16 @@
           ctx.save();
           ctx.globalAlpha = theme.dark ? 0.20 : 0.35;
           ctx.drawImage(gImg, 0, 22, w, gh);
+          ctx.restore();
+        }
+      } else if (state.grafismo === 'janela') {
+        const gImg = loadedImages[theme.janelaKey];
+        if (gImg) {
+          const gh = Math.round(h * 0.86);
+          const gw = Math.round((gh / gImg.height) * gImg.width);
+          ctx.save();
+          ctx.globalAlpha = theme.dark ? 0.08 : 0.14;
+          ctx.drawImage(gImg, w - gw - 54, Math.round((h - gh) / 2), gw, gh);
           ctx.restore();
         }
       } else if (state.grafismo === 'banco-madeira' && !theme.dark) {
@@ -1678,9 +1704,21 @@
         });
       });
 
-      el.downloadBtn.addEventListener('click', () => {
+      el.downloadBtn.addEventListener('click', async () => {
         const fmt = FORMATS[state.format];
         const filename = `icm-${slugify(state.titulo)}-${fmt.slug}-${fmt.w}x${fmt.h}.png`;
+        try {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (blob && navigator.canShare) {
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: `Arte ICM — ${state.titulo}` });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
         const link = document.createElement('a');
         link.download = filename;
         link.href = canvas.toDataURL('image/png');
@@ -1713,14 +1751,90 @@
       });
     }
 
+    let pendingUrlRef = null;
+    function applyUrlParams() {
+      const p = new URLSearchParams(window.location.search);
+      if ([...p.keys()].length === 0) return;
+
+      const preset = (p.get('preset') || '').toLowerCase();
+      if (preset && PRESETS[preset]) {
+        Object.assign(state, PRESETS[preset]);
+      }
+
+      const rawFmt = (p.get('formato') || p.get('format') || '').toLowerCase();
+      if (['tv', '16:9', 'slide', 'wallpaper'].includes(rawFmt)) state.format = 'tv';
+      else if (['stories', 'status', '9:16', 'story'].includes(rawFmt)) state.format = 'stories';
+      else if (['feed', 'whatsapp', '4:5'].includes(rawFmt)) state.format = 'feed';
+
+      const rawTheme = (p.get('tema') || p.get('theme') || '').toLowerCase();
+      if (['vermelho', 'claro', 'azul'].includes(rawTheme)) state.theme = rawTheme;
+
+      const rawGraf = (p.get('grafismo') || '').toLowerCase();
+      if (['bancos', 'pulpito', 'janela', 'banco-madeira', 'nenhum'].includes(rawGraf)) {
+        state.grafismo = rawGraf;
+      } else if (state.format === 'tv' && state.theme !== 'claro') {
+        state.grafismo = 'pulpito';
+      } else if (state.theme === 'claro' && state.format !== 'tv') {
+        state.grafismo = 'banco-madeira';
+      }
+
+      if (p.has('igreja')) state.igreja = p.get('igreja');
+      if (p.has('sobrelinha')) state.sobrelinha = p.get('sobrelinha');
+      if (p.has('titulo')) state.titulo = p.get('titulo');
+      if (p.has('convite')) state.convite = p.get('convite');
+      if (p.has('data')) state.data = p.get('data');
+      if (p.has('endereco')) state.endereco = p.get('endereco');
+
+      const hasExplicitVerse = p.has('versiculo') || p.has('ref') || p.has('referencia');
+      if (p.get('sem_versiculo') === '1' || p.get('sem_versiculo') === 'true') {
+        state.mostrarVersiculo = false;
+        state.lema = '';
+        state.versiculo = '';
+        state.referencia = '';
+      } else if (hasExplicitVerse) {
+        state.mostrarVersiculo = true;
+        state.lema = p.has('lema') ? p.get('lema') : '';
+        if (p.has('versiculo')) {
+          state.versiculo = p.get('versiculo');
+          state.referencia = p.get('ref') || p.get('referencia') || '';
+        } else {
+          const refQ = p.get('ref') || p.get('referencia') || '';
+          pendingUrlRef = refQ;
+          const localHit = searchLocalCurated(refQ);
+          if (localHit.items && localHit.items[0]) {
+            state.versiculo = localHit.items[0].text;
+            state.referencia = localHit.items[0].ref;
+          } else {
+            state.versiculo = '';
+            state.referencia = refQ;
+          }
+        }
+      } else if (p.has('titulo') && !preset) {
+        // Custom link without verse param: keep art clean unless user turns verse on
+        state.mostrarVersiculo = false;
+        state.lema = '';
+        state.versiculo = '';
+        state.referencia = '';
+      }
+    }
+
     (async () => {
+      applyUrlParams();
       syncUI();
       bindEvents();
       await preloadAssets();
       render();
-      setTimeout(() => {
-        if (!ensureFullBibleLoaded() && HAS_REMOTE_BIBLE_API) {
-          loadFullBibleFromFile();
+      setTimeout(async () => {
+        const ready = ensureFullBibleLoaded() || (HAS_REMOTE_BIBLE_API && await loadFullBibleFromFile());
+        if (ready && pendingUrlRef) {
+          const full = searchFullBible(pendingUrlRef);
+          if (full && full.items && full.items[0]) {
+            state.mostrarVersiculo = true;
+            state.versiculo = full.items[0].text;
+            state.referencia = full.items[0].ref;
+            syncUI();
+            render();
+          }
         }
       }, 20);
       if ('serviceWorker' in navigator && HAS_REMOTE_BIBLE_API) {

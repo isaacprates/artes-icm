@@ -47,3 +47,5 @@ Fundos: `icm-arte` (claro), `icm-arte icm-arte--vermelha`, `icm-arte icm-arte--a
 - Dourado só como destaque, em uma palavra ou na data, sobre azul-profundo.
 - Cores e marca das CIAs só em material infantil.
 - Sem as fontes Raph e Rather, use League Gothic no título. Não troque por outra fonte manuscrita.
+- Os grafismos (`bancos`, `pulpito`, `janela`) são padrões geométricos minimalistas dos arquivos em `assets/Grafismos/` — nunca desenhe púlpitos de madeira, bancos literais ou vitrais góticos por IA.
+- Em chats sem renderizador HTML→PNG local (como Gemini/ChatGPT no celular), entregue o link pré-preenchido do Gerador Web (`https://isaacprates.github.io/artes-icm/app/?formato=...&tema=...&grafismo=...&titulo=...&data=...&ref=...`) em vez de colar código HTML cru.
